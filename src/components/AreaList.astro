@@ -1,0 +1,44 @@
+---
+// Service areas grouped by region. Reads src/content/areas.yaml.
+import { getCollection } from 'astro:content';
+import { useT, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  detail?: boolean; // show region intros and town lists
+}
+const { lang, detail = false } = Astro.props;
+const t = useT(lang);
+const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const regions = ['nova', 'dc', 'md'] as const;
+---
+<div class="grid gap-y-12 md:grid-cols-3 md:gap-x-8">
+  {
+    regions.map((region) => (
+      <section class="border-t-2 border-ink pt-5" aria-labelledby={`region-${region}`}>
+        <h3 id={`region-${region}`} class="t-h3">{t.areas.regions[region]}</h3>
+        {detail && <p class="mt-3 text-muted">{t.areas.regionIntro[region]}</p>}
+        <ul class="mt-4">
+          {areas
+            .filter((a) => a.data.region === region)
+            // A region with one area of the same name (like DC) lists its neighborhoods instead.
+            .flatMap((a) =>
+              a.data.name === t.areas.regions[region] && !detail
+                ? a.data.places.map((place) => ({ ...a, data: { ...a.data, name: place, places: [] } }))
+                : [a],
+            )
+            .map((a) => (
+              <li class="border-b border-line py-3">
+                <span class="font-semibold">{a.data.name}</span>
+                {detail && a.data.places.length > 0 && (
+                  <p class="mt-1 text-sm text-muted">
+                    {t.areas.includes}: {a.data.places.join(', ')}
+                  </p>
+                )}
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

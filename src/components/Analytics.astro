@@ -1,0 +1,40 @@
+---
+// Analytics slot. Set PUBLIC_GA4_ID or PUBLIC_PLAUSIBLE_DOMAIN in your environment to turn one on.
+// Conversion events sent:
+//   call_click    someone taps a phone link
+//   text_click    someone taps a text (SMS) link
+//   quote_click   someone taps a "Get a free quote" button
+//   quote_submit  a quote form was sent successfully (form_type: quote or partner)
+const ga = import.meta.env.PUBLIC_GA4_ID;
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+---
+{ga && <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />}
+{
+  ga && (
+    <script is:inline define:vars={{ ga }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ga);
+    </script>
+  )
+}
+{plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js" />}
+
+<script is:inline>
+  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+  window.track = function (name, props) {
+    props = props || {};
+    try {
+      if (window.gtag) window.gtag('event', name, props);
+      window.plausible(name, { props: props });
+    } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target instanceof Element ? e.target.closest('a[href^="tel:"], a[href^="sms:"], [data-track]') : null;
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    var name = el.dataset.track || (href.indexOf('tel:') === 0 ? 'call_click' : 'text_click');
+    window.track(name, { location: el.dataset.loc || '' });
+  });
+</script>

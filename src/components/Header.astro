@@ -1,0 +1,170 @@
+---
+import Logo from './Logo.astro';
+import Phone from '@lucide/astro/icons/phone';
+import MenuIcon from '@lucide/astro/icons/menu';
+import XIcon from '@lucide/astro/icons/x';
+import { site } from '@/config/site';
+import { useT, pathFor, otherLang, languages, type Lang, type PageKey } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | null;
+}
+const { lang, page } = Astro.props;
+const t = useT(lang);
+const other = otherLang(lang);
+const showToggle = languages.includes(other);
+const toggleHref = pathFor(page ?? 'home', other);
+
+const desktopNav: PageKey[] = ['junk', 'staging', 'gallery', 'areas', 'faq'];
+const mobileNav: PageKey[] = ['home', 'junk', 'staging', 'partners', 'gallery', 'areas', 'donate', 'faq', 'contact'];
+---
+<header class="on-ink relative z-40 bg-ink text-paper xl:sticky xl:top-0">
+  <div class="wrap flex h-18 items-center gap-2 md:gap-3">
+    <a href={pathFor('home', lang)} class="mr-auto flex min-h-12 items-center" aria-label={`${site.name}, ${t.nav.home}`}>
+      <Logo />
+    </a>
+
+    <nav aria-label={t.nav.mainNav} class="hidden xl:block">
+      <ul class="flex items-center">
+        {
+          desktopNav.map((key) => (
+            <li>
+              <a
+                href={pathFor(key, lang)}
+                class="nav-link flex min-h-12 items-center px-3 text-base"
+                aria-current={key === page ? 'page' : undefined}
+              >
+                {t.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      showToggle && (
+        <a
+          href={toggleHref}
+          hreflang={other}
+          lang={other}
+          class="nav-link hidden min-h-12 items-center px-3 text-base md:flex"
+          aria-label={t.nav.switchLangLabel}
+        >
+          {t.nav.switchLang}
+        </a>
+      )
+    }
+
+    <a href={`tel:${site.phoneHref}`} class="btn btn-sm btn-outline-light hidden md:inline-flex" data-loc="header">
+      <Phone aria-hidden="true" />
+      <span class="sr-only">{t.cta.call}:</span>
+      {site.phoneDisplay}
+    </a>
+    <a href={pathFor('quote', lang)} class="btn btn-sm btn-primary" data-track="quote_click" data-loc="header">
+      <span class="md:hidden">{t.cta.quoteShort}</span>
+      <span class="hidden md:inline">{t.cta.quote}</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle -mr-3 flex h-12 w-12 items-center justify-center xl:hidden"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-open-label={t.nav.openMenu}
+      data-close-label={t.nav.closeMenu}
+      aria-label={t.nav.openMenu}
+    >
+      <MenuIcon class="icon-open h-7 w-7" aria-hidden="true" />
+      <XIcon class="icon-close hidden h-7 w-7" aria-hidden="true" />
+    </button>
+  </div>
+
+  <div id="site-menu" class="menu-panel xl:hidden" data-open="false">
+    <div class="overflow-hidden">
+      <nav aria-label={t.nav.menu} class="wrap pb-10 pt-2">
+        <ul class="border-t border-white/15">
+          {
+            mobileNav.map((key) => (
+              <li class="border-b border-white/15">
+                <a
+                  href={pathFor(key, lang)}
+                  class="nav-link flex min-h-14 items-center font-heading text-[1.375rem] font-medium"
+                  aria-current={key === page ? 'page' : undefined}
+                >
+                  {t.nav[key]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-8 flex flex-col gap-3">
+          {
+            showToggle && (
+              <a href={toggleHref} hreflang={other} lang={other} class="btn btn-outline-light" aria-label={t.nav.switchLangLabel}>
+                {t.nav.switchLang}
+              </a>
+            )
+          }
+          <a href={`tel:${site.phoneHref}`} class="btn btn-outline-light" data-loc="menu">
+            <Phone aria-hidden="true" />
+            {site.phoneDisplay}
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .h-18 { height: 4.5rem; }
+  .nav-link {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--duration-brand) var(--ease-brand);
+  }
+  .nav-link:hover { text-decoration-color: rgb(255 255 255 / 0.5); }
+  .nav-link[aria-current='page'] { text-decoration-color: var(--color-green); }
+
+  .menu-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 200ms var(--ease-brand),
+      opacity 200ms var(--ease-brand),
+      visibility 0s linear 200ms;
+  }
+  .menu-panel[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .menu-toggle[aria-expanded='true'] .icon-open { display: none; }
+  .menu-toggle[aria-expanded='true'] .icon-close { display: block; }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const panel = document.getElementById('site-menu');
+  if (toggle && panel) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.closeLabel : toggle.dataset.openLabel) ?? '');
+      panel.dataset.open = String(open);
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.dataset.open === 'true') {
+        set(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,80 @@
+# Questions and answers.
+# home: true shows the question on the home page (keep it to about 5).
+# Add Spanish text under "es". If it is missing, the English text is used.
+
+- id: cost
+  order: 1
+  home: true
+  en:
+    q: How much does junk removal cost?
+    a: We don't list prices because every job is different. The price depends on how much you have, what it is, and how hard it is to reach. Send us photos and we'll reply with a price before we start. The quote is free.
+
+- id: speed
+  order: 2
+  home: true
+  en:
+    q: How soon can you come?
+    a: We can often come the same day or the next day. Call or text us to ask what times are open.
+
+- id: curb
+  order: 3
+  home: true
+  en:
+    q: Do I need to move things to the curb?
+    a: No. We pick up items from anywhere on your property, including basements, attics, bedrooms, garages and yards. Our crew does all the lifting.
+
+- id: home
+  order: 4
+  home: true
+  en:
+    q: Do I need to be home?
+    a: Not always. If the items are outside or in an open garage, we can do the job while you're away. We'll let you know when we're done.
+
+- id: cant-take
+  order: 5
+  home: true
+  en:
+    q: Is there anything you can't take?
+    a: We can't take hazardous materials, such as wet paint, chemicals, gas or propane tanks, asbestos and medical waste. If you're not sure about an item, send us a photo and ask.
+
+- id: donate
+  order: 6
+  en:
+    q: Do you donate the items you pick up?
+    a: We donate or recycle items when we can, so less goes to the landfill. Donation centers decide what they accept, so we can't promise that a certain item will be donated.
+
+- id: quote-process
+  order: 7
+  en:
+    q: How do I get a quote?
+    a: Text photos to our number, fill out the quote form on this site, or call us. Photos help us give you an accurate price.
+
+- id: big-items
+  order: 8
+  en:
+    q: Can you remove a hot tub or a shed?
+    a: Yes. We take hot tubs, sheds and playsets apart and haul away the pieces. Please make sure the power and water to a hot tub are turned off before we arrive.
+
+- id: whole-house
+  order: 9
+  en:
+    q: Can you clean out a whole house?
+    a: Yes. We do full home and estate cleanouts. Tell us what you want to keep and we'll set it aside.
+
+- id: stagers
+  order: 10
+  en:
+    q: Do you work with real estate agents and home stagers?
+    a: Yes. We clear out homes before they are listed, move staging furniture in and out, and remove things sellers leave behind.
+
+- id: areas
+  order: 11
+  en:
+    q: What areas do you serve?
+    a: We serve Northern Virginia (Fairfax, Arlington, Alexandria, Loudoun and Prince William), Washington DC, and Montgomery and Prince George's counties in Maryland.
+
+- id: sweep
+  order: 12
+  en:
+    q: Do you clean up after?
+    a: Yes. After we load everything, we sweep the area where the items were.

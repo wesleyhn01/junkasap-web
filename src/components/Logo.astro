@@ -1,0 +1,20 @@
+---
+// To use a real logo: put the file in /public (for example /public/logo.svg)
+// and change the next line to: const LOGO_SRC: string | null = '/logo.svg';
+const LOGO_SRC: string | null = null;
+
+interface Props {
+  tone?: 'on-ink' | 'on-paper';
+  class?: string;
+}
+const { tone = 'on-ink', class: className = '' } = Astro.props;
+---
+{
+  LOGO_SRC ? (
+    <img src={LOGO_SRC} alt="JunkASAP" width="160" height="32" class:list={['h-8 w-auto', className]} />
+  ) : (
+    <span class:list={['font-heading text-[1.5rem] font-bold leading-none tracking-[-0.035em]', className]}>
+      Junk<span class={tone === 'on-ink' ? 'text-green' : 'text-green-dark'}>ASAP</span>
+    </span>
+  )
+}

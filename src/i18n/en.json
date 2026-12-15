@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "home": {
+      "title": "Junk Removal in Northern Virginia, DC and Maryland | JunkASAP",
+      "description": "Junk removal and cleanouts in Northern Virginia, Washington DC and Maryland. Send photos for a free quote. We can often come the same day or the next day."
+    },
+    "junk": {
+      "title": "Junk Removal Services | Furniture, Appliances, Cleanouts | JunkASAP",
+      "description": "We remove furniture, appliances, mattresses, hot tubs, sheds and construction debris, and clean out garages, basements, estates and offices in NoVA, DC and MD."
+    },
+    "staging": {
+      "title": "Home Staging Moving and Cleanouts for Stagers | JunkASAP",
+      "description": "We move staging furniture in and out, clean out homes before they are listed, and haul away what sellers leave behind. Northern Virginia, DC and Maryland."
+    },
+    "partners": {
+      "title": "Junk Removal for Realtors and Home Stagers | JunkASAP",
+      "description": "Real estate agents and home stagers: one call gets a home cleared out before listing photos. Junk removal and hauling in Northern Virginia, DC and Maryland."
+    },
+    "gallery": {
+      "title": "Before and After Photos of Our Junk Removal Work | JunkASAP",
+      "description": "See before and after photos of garage, basement and estate cleanouts, furniture removal and staging jobs in Northern Virginia, DC and Maryland."
+    },
+    "areas": {
+      "title": "Service Areas: Northern Virginia, DC and Maryland | JunkASAP",
+      "description": "Junk removal in Fairfax, Arlington, Alexandria, Loudoun, Prince William, Washington DC, Montgomery County and Prince George's County."
+    },
+    "donate": {
+      "title": "How We Donate and Recycle Your Items | JunkASAP",
+      "description": "We donate or recycle items when we can, so less goes to the landfill. Here is what happens to furniture, appliances, metal and electronics we pick up."
+    },
+    "faq": {
+      "title": "Junk Removal Questions and Answers | JunkASAP",
+      "description": "Answers about prices, timing, what we take, what we can't take, and how junk removal works in Northern Virginia, DC and Maryland."
+    },
+    "contact": {
+      "title": "Contact JunkASAP | Call or Text for Junk Removal",
+      "description": "Call, text or email JunkASAP for junk removal in Northern Virginia, DC and Maryland. Send photos for a free quote."
+    },
+    "quote": {
+      "title": "Get a Free Junk Removal Quote | JunkASAP",
+      "description": "Send photos of what you want removed and we will reply with a price. Free quotes for junk removal in Northern Virginia, DC and Maryland."
+    },
+    "privacy": {
+      "title": "Privacy Policy | JunkASAP",
+      "description": "How JunkASAP collects, uses and protects the information you send us."
+    },
+    "notFound": {
+      "title": "Page Not Found | JunkASAP",
+      "description": "We could not find that page."
+    }
+  },
+
+  "nav": {
+    "home": "Home",
+    "junk": "Junk removal",
+    "staging": "Staging support",
+    "partners": "For realtors and stagers",
+    "gallery": "Before and after",
+    "areas": "Service areas",
+    "donate": "Donate and recycle",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "quote": "Get a free quote",
+    "privacy": "Privacy policy",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "skip": "Skip to main content",
+    "mainNav": "Main",
+    "switchLang": "Español",
+    "switchLangLabel": "Ver esta página en español"
+  },
+
+  "cta": {
+    "call": "Call us",
+    "text": "Text us",
+    "callShort": "Call",
+    "textShort": "Text",
+    "quote": "Get a free quote",
+    "quoteShort": "Free quote",
+    "sendPhotos": "Send photos",
+    "seeWork": "See our work",
+    "callNumber": "Call {phone}",
+    "textAria": "Send a text message to {phone}"
+  },
+
+  "common": {
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Hours",
+    "serving": "Serving Northern Virginia, Washington DC and Maryland.",
+    "sameDay": "Same-day or next-day service",
+    "freeQuotes": "Free quotes from photos",
+    "donateRecycle": "We donate and recycle when we can",
+    "noPrices": "We don't list prices because every job is different. Send photos and we'll reply with a price before we start."
+  },
+
+  "home": {
+    "hero": {
+      "eyebrow": "Junk removal and cleanouts",
+      "title": "Junk removal in Northern Virginia, DC and Maryland",
+      "lead": "Send us photos, get a price, and we'll remove it. Often the same day.",
+      "photoAlt": "A JunkASAP crew loading furniture into a truck outside a home"
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Three steps from photos to an empty room",
+      "items": [
+        {
+          "title": "Send photos",
+          "text": "Text us or upload photos of what you want removed. Tell us your ZIP code and when you'd like us to come."
+        },
+        {
+          "title": "Get a price",
+          "text": "We reply with a price, usually within {hours} hours during business hours. There is no charge if you say no."
+        },
+        {
+          "title": "We remove it",
+          "text": "Our crew carries everything out from wherever it is, loads the truck and sweeps up."
+        }
+      ]
+    },
+    "take": {
+      "eyebrow": "What we take",
+      "title": "Furniture, appliances, full cleanouts and more",
+      "text": "We lift and carry everything ourselves. You don't need to bring anything to the curb.",
+      "link": "See everything we take",
+      "photoAlt": "Old furniture and boxes gathered in a garage, ready to be removed"
+    },
+    "sameDay": {
+      "eyebrow": "Fast scheduling",
+      "title": "We can often come the same day or the next day.",
+      "text": "Call or text us to ask what times are open today. If you need a set date, we can book that too."
+    },
+    "staging": {
+      "eyebrow": "For home sellers, stagers and agents",
+      "title": "Getting a home ready to sell? We work with stagers and real estate agents.",
+      "text": "We move staging furniture in and out, clear out a home before it is listed, and remove anything left behind after a sale.",
+      "link": "How staging support works",
+      "photoAlt": "A staged living room with a sofa, rug and coffee table"
+    },
+    "donate": {
+      "eyebrow": "Donate and recycle",
+      "title": "Less goes to the landfill",
+      "text": "We donate or recycle items when we can, so less goes to the landfill. Furniture in good shape can go to local donation centers. Metal and appliances can go to recyclers.",
+      "link": "What happens to your items"
+    },
+    "areas": {
+      "eyebrow": "Service areas",
+      "title": "Where we work",
+      "text": "We serve homes and businesses across Northern Virginia, Washington DC and nearby Maryland.",
+      "link": "See all service areas",
+      "notListed": "Don't see your town? Call or text us. We may still be able to help."
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Common questions",
+      "link": "See all questions"
+    },
+    "final": {
+      "title": "Send photos. Get a price.",
+      "text": "Tell us what you want removed. We'll reply with a price, usually within {hours} hours during business hours."
+    }
+  },
+
+  "junk": {
+    "eyebrow": "Junk removal",
+    "title": "Junk removal for homes and businesses",
+    "lead": "We remove single items, full rooms and whole houses. Our crew does all the lifting and loading.",
+    "photoAlt": "A crew member carrying boxes out of a garage",
+    "listTitle": "What we take",
+    "listIntro": "If you don't see your item here, ask us. We take most things that two people can carry or take apart.",
+    "pricingTitle": "How pricing works",
+    "pricingText": [
+      "The price depends on how much you have, what it is, and how hard it is to reach. A couch in a garage takes less time than a piano on the third floor.",
+      "Send us photos or call, and we'll give you a price before we start. If you say no, you don't pay anything."
+    ],
+    "cantTitle": "What we can't take",
+    "cantIntro": "For safety and legal reasons, we can't take hazardous materials. These include:",
+    "cantItems": [
+      "Paint that is still wet or liquid",
+      "Chemicals, solvents and pesticides",
+      "Gas, oil and propane tanks",
+      "Asbestos",
+      "Medical waste"
+    ],
+    "cantNote": "Not sure about an item? Send us a photo and ask."
+  },
+
+  "staging": {
+    "eyebrow": "Staging support",
+    "title": "Moving and hauling for home stagers and real estate agents",
+    "lead": "We handle the heavy work that comes before and after a home is listed, so the agent and stager can focus on the sale.",
+    "photoAlt": "Crew members carrying a staged sofa into a home",
+    "chainTitle": "Where we fit in",
+    "chain": [
+      {
+        "role": "Real estate agent",
+        "text": "Lists the home and brings in a stager."
+      },
+      {
+        "role": "Home stager",
+        "text": "Plans the rooms and picks the furniture."
+      },
+      {
+        "role": "JunkASAP",
+        "text": "Clears the home, moves the staging furniture in, and later moves it out."
+      }
+    ],
+    "doTitle": "What we do",
+    "do": [
+      {
+        "title": "Clean out the home before listing",
+        "text": "We remove old furniture, boxes and anything else the sellers don't want, so the stager starts with empty rooms."
+      },
+      {
+        "title": "Move staging furniture in",
+        "text": "We pick up furniture from the stager's warehouse or storage unit and place it where the stager wants it."
+      },
+      {
+        "title": "Move staging furniture out",
+        "text": "After the home sells, we take the staging furniture back to the warehouse or storage unit."
+      },
+      {
+        "title": "Remove what sellers leave behind",
+        "text": "Before closing or after a move-out, we haul away anything left in the home, garage or yard."
+      },
+      {
+        "title": "Move or haul anything else",
+        "text": "If the agent or stager needs something moved, picked up or thrown away, we can do it."
+      }
+    ],
+    "howTitle": "How we work",
+    "how": [
+      {
+        "title": "Quick scheduling",
+        "text": "We can often come the same day or the next day, so the home is ready before listing photos."
+      },
+      {
+        "title": "One contact for the job",
+        "text": "Call or text one number. We coordinate with the stager, the agent and the sellers as needed."
+      },
+      {
+        "title": "Clear updates",
+        "text": "We tell you when we are on the way and when we are done, so you don't have to check on us."
+      }
+    ],
+    "partnerTitle": "Work with stagers or agents often?",
+    "partnerText": "Tell us about your business. We'll set up a simple way for you to book us.",
+    "partnerLink": "Become a partner"
+  },
+
+  "partners": {
+    "eyebrow": "For realtors and stagers",
+    "title": "A junk removal partner for real estate agents and home stagers",
+    "lead": "Listings have deadlines. We help you get a home cleared, staged and ready for photos on time.",
+    "photoAlt": "A crew member carrying a chair into a staged home",
+    "whyTitle": "What you can expect",
+    "why": [
+      {
+        "title": "Quick turnaround before photos",
+        "text": "We can often come the same day or the next day, so a slow cleanout doesn't push back your listing."
+      },
+      {
+        "title": "One call handles it",
+        "text": "Cleanouts, staging moves, and hauling after closing all go through the same number."
+      },
+      {
+        "title": "Clear communication",
+        "text": "We confirm the time, tell you when we are on the way, and tell you when the job is done."
+      },
+      {
+        "title": "Work with your sellers",
+        "text": "We can talk with sellers directly about what stays and what goes, and send the quote to whoever is paying."
+      }
+    ],
+    "formTitle": "Partner with us",
+    "formText": "Tell us about your business and how you'd like to work together. We'll contact you within {hours} hours during business hours.",
+    "callInstead": "Prefer to talk? Call or text {phone}."
+  },
+
+  "gallery": {
+    "eyebrow": "Before and after",
+    "title": "Before and after photos of our work",
+    "lead": "Drag the slider on each photo to compare before and after.",
+    "filterLabel": "Show",
+    "all": "All jobs",
+    "categories": {
+      "junk": "Junk removal",
+      "cleanouts": "Cleanouts",
+      "staging": "Staging"
+    },
+    "before": "Before",
+    "after": "After",
+    "sliderLabel": "Compare before and after photos",
+    "previewTitle": "Before and after",
+    "previewText": "Photos from recent jobs.",
+    "empty": "No photos in this group yet."
+  },
+
+  "areas": {
+    "eyebrow": "Service areas",
+    "title": "Junk removal across Northern Virginia, DC and Maryland",
+    "lead": "We work in the counties and cities listed below. If your town isn't listed, call or text us. We may still be able to help.",
+    "photoAlt": "A JunkASAP truck parked on a residential street",
+    "regions": {
+      "nova": "Northern Virginia",
+      "dc": "Washington, DC",
+      "md": "Maryland"
+    },
+    "regionIntro": {
+      "nova": "Junk removal in Northern Virginia, from Arlington and Alexandria out to Loudoun and Prince William counties.",
+      "dc": "Junk removal in Washington DC, in every ward and neighborhood.",
+      "md": "Junk removal in Montgomery and Prince George's counties in Maryland."
+    },
+    "includes": "Includes"
+  },
+
+  "donate": {
+    "eyebrow": "Donate and recycle",
+    "title": "How we keep items out of the landfill",
+    "lead": "We donate or recycle items when we can, so less goes to the landfill. Here is what usually happens to the things we pick up.",
+    "photoAlt": "Chairs, a lamp and boxes sorted into donation and recycling piles",
+    "streamsTitle": "Where items go",
+    "streams": [
+      {
+        "title": "Furniture and household goods",
+        "text": "Items in good, usable shape can go to local donation centers and charities."
+      },
+      {
+        "title": "Metal and appliances",
+        "text": "Washers, dryers, refrigerators, grills and other metal items go to scrap metal recyclers."
+      },
+      {
+        "title": "Electronics",
+        "text": "TVs, computers and other electronics go to electronics recyclers."
+      },
+      {
+        "title": "Cardboard and paper",
+        "text": "Clean cardboard and paper go to recycling."
+      },
+      {
+        "title": "Everything else",
+        "text": "Items that can't be donated or recycled go to a licensed transfer station."
+      }
+    ],
+    "helpTitle": "How you can help",
+    "help": [
+      "Tell us which items are in good shape when you ask for a quote.",
+      "Keep small parts, like shelves and table legs, with the item they belong to.",
+      "If you want an item to go to a certain charity, let us know and we will try."
+    ],
+    "note": "Donation centers decide what they accept, so we can't promise that a certain item will be donated."
+  },
+
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions and answers",
+    "lead": "Here are answers to the questions we hear most. If yours isn't here, call or text us.",
+    "moreTitle": "Still have a question?",
+    "moreText": "Call or text us. We'll answer."
+  },
+
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Call, text or email us",
+    "lead": "The fastest way to get a price is to text us photos of what you want removed.",
+    "textTitle": "Text photos",
+    "textText": "Text photos of your items to {phone}. Include your ZIP code.",
+    "callTitle": "Call",
+    "callText": "Talk to us about your job or ask a question.",
+    "emailTitle": "Email",
+    "emailText": "Email works too. We usually reply faster to calls and texts.",
+    "formTitle": "Prefer a form?",
+    "formText": "Fill out our quote form and upload up to 6 photos.",
+    "areaTitle": "Where we work"
+  },
+
+  "quote": {
+    "eyebrow": "Free quote",
+    "title": "Get a free quote",
+    "lead": "Tell us what you want removed and add a few photos. We'll reply with a price, usually within {hours} hours during business hours.",
+    "asideTitle": "What happens next",
+    "aside": [
+      "We look at your photos and details.",
+      "We call, text or email you with a price, whichever you prefer.",
+      "If you say yes, we set a time. We can often come the same day or the next day."
+    ],
+    "asideCall": "Rather call or text? Use {phone}."
+  },
+
+  "form": {
+    "name": "Your name",
+    "phone": "Phone number",
+    "email": "Email",
+    "zip": "ZIP code",
+    "zipHint": "5 digits, for example 22030",
+    "items": "What do you need removed?",
+    "itemsHint": "For example: a couch, two mattresses and about 10 boxes in the basement.",
+    "date": "Preferred date",
+    "dateHint": "Optional. Leave blank if you're flexible.",
+    "photos": "Photos",
+    "photosHint": "Optional. Up to 6 photos. Photos help us give you an accurate price.",
+    "photosButton": "Add photos",
+    "photosSelected": "{count} of 6 photos added",
+    "photoRemove": "Remove photo {n}",
+    "photosTooMany": "You can add up to 6 photos. We kept the first 6.",
+    "photosTooBig": "One or more photos were too large. Each photo must be under 10 MB.",
+    "contactMethod": "How should we contact you?",
+    "contactCall": "Call",
+    "contactText": "Text",
+    "contactEmail": "Email",
+    "company": "Company name",
+    "role": "I am a",
+    "roleAgent": "Real estate agent",
+    "roleStager": "Home stager",
+    "roleOther": "Other",
+    "message": "How can we help?",
+    "messageHint": "For example: how often you need cleanouts or staging moves, and which areas you work in.",
+    "optional": "optional",
+    "required": "required",
+    "submit": "Send my request",
+    "submitPartner": "Send",
+    "sending": "Sending...",
+    "successTitle": "Thanks. We got your request.",
+    "successText": "We'll contact you within {hours} hours during business hours.",
+    "errorTitle": "Your request didn't go through.",
+    "errorText": "Please call or text us at {phone} and we'll help you right away.",
+    "errorSummary": "Please fix the fields marked below.",
+    "errors": {
+      "name": "Please enter your name.",
+      "phone": "Please enter a 10-digit phone number.",
+      "email": "Please enter an email address, like name@example.com.",
+      "zip": "Please enter a 5-digit ZIP code.",
+      "items": "Please tell us what you need removed.",
+      "message": "Please tell us how we can help.",
+      "contactMethod": "Please choose how we should contact you."
+    },
+    "privacy": "We only use your details to reply to your request. See our {link}.",
+    "privacyLink": "privacy policy",
+    "honeypot": "Leave this field empty"
+  },
+
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "Privacy policy",
+    "updated": "Last updated: December 2026",
+    "sections": [
+      {
+        "title": "What we collect",
+        "text": [
+          "When you ask for a quote or contact us, we collect the details you give us: your name, phone number, email, ZIP code, a description of the items, your preferred date and contact method, and any photos you upload.",
+          "If analytics are turned on, we also collect basic information about how people use this website, such as which pages are visited. This information does not identify you by name."
+        ]
+      },
+      {
+        "title": "How we use it",
+        "text": [
+          "We use your details to reply to your request, give you a price, schedule the job and contact you about it.",
+          "We do not sell your information. We do not share it with anyone except the services we use to run our business, such as email and file storage."
+        ]
+      },
+      {
+        "title": "Where it is stored",
+        "text": [
+          "Form submissions and photos are stored in our Google account (Google Sheets and Google Drive). Only our team can see them."
+        ]
+      },
+      {
+        "title": "How long we keep it",
+        "text": [
+          "We keep your details for as long as we need them to do the job and keep basic business records. You can ask us to delete them at any time."
+        ]
+      },
+      {
+        "title": "Your choices",
+        "text": [
+          "To see, change or delete the information we have about you, email us at {email} or call {phone}."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "text": [
+          "If we change this policy, we will update the date at the top of this page."
+        ]
+      }
+    ]
+  },
+
+  "notFound": {
+    "title": "We couldn't find that page.",
+    "text": "The link may be old or typed wrong. Try one of these pages instead.",
+    "home": "Go to the home page"
+  },
+
+  "footer": {
+    "about": "Junk removal, cleanouts and staging support in Northern Virginia, Washington DC and Maryland.",
+    "services": "Services",
+    "company": "Company",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  },
+
+  "trust": {
+    "title": "What customers say"
+  }
+}

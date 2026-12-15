@@ -1,0 +1,111 @@
+# Services we offer. Each item needs a unique id.
+# group: household, cleanouts, outdoor or business
+# featured: true shows the item on the home page
+# Add Spanish text under "es". If it is missing, the English text is used.
+
+- id: furniture
+  group: household
+  order: 1
+  featured: true
+  en:
+    name: Furniture
+    text: Couches, sectionals, recliners, beds, dressers, tables, desks and bookcases.
+
+- id: appliances
+  group: household
+  order: 2
+  featured: true
+  en:
+    name: Appliances
+    text: Refrigerators, freezers, washers, dryers, stoves, dishwashers and water heaters.
+
+- id: mattresses
+  group: household
+  order: 3
+  featured: true
+  en:
+    name: Mattresses and box springs
+    text: Any size, including bed frames and headboards.
+
+- id: electronics
+  group: household
+  order: 4
+  en:
+    name: TVs and electronics
+    text: TVs, computers, monitors, printers and stereo equipment.
+
+- id: exercise
+  group: household
+  order: 5
+  en:
+    name: Exercise equipment
+    text: Treadmills, ellipticals, weight benches and home gyms.
+
+- id: garage
+  group: cleanouts
+  order: 10
+  featured: true
+  en:
+    name: Garage cleanouts
+    text: Boxes, shelving, tools, old paint cans that are dry, bikes and anything else in the garage.
+
+- id: basement-attic
+  group: cleanouts
+  order: 11
+  featured: true
+  en:
+    name: Basement and attic cleanouts
+    text: We carry everything up the stairs or down from the attic and load it for you.
+
+- id: estate
+  group: cleanouts
+  order: 12
+  featured: true
+  en:
+    name: Estate cleanouts
+    text: We clear out a whole home after a move, a sale or the loss of a loved one. We set aside anything you want to keep.
+
+- id: move-out
+  group: cleanouts
+  order: 13
+  en:
+    name: Move-out and rental cleanouts
+    text: For tenants, landlords and property managers getting a unit ready for the next person.
+
+- id: construction
+  group: outdoor
+  order: 20
+  featured: true
+  en:
+    name: Construction debris
+    text: Drywall, wood, flooring, cabinets, tile and other debris from a remodel.
+
+- id: hot-tub-shed
+  group: outdoor
+  order: 21
+  featured: true
+  en:
+    name: Hot tub and shed removal
+    text: We take apart hot tubs, sheds and playsets and haul away the pieces.
+
+- id: yard
+  group: outdoor
+  order: 22
+  en:
+    name: Yard waste and outdoor items
+    text: Branches, brush, old fencing, grills, patio furniture and swing sets.
+
+- id: office
+  group: business
+  order: 30
+  featured: true
+  en:
+    name: Office cleanouts
+    text: Desks, chairs, filing cabinets, cubicles and old electronics.
+
+- id: retail
+  group: business
+  order: 31
+  en:
+    name: Store and warehouse cleanouts
+    text: Shelving, displays, pallets and leftover stock.

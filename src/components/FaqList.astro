@@ -1,0 +1,42 @@
+---
+// Accordion of questions. Uses the browser's built-in <details> element, so it needs no JavaScript.
+import Plus from '@lucide/astro/icons/plus';
+
+interface Props {
+  items: { q: string; a: string }[];
+  headingLevel?: 'h3' | 'h2';
+}
+const { items, headingLevel: H = 'h3' } = Astro.props;
+---
+<div class="border-t border-line">
+  {
+    items.map((item) => (
+      <details class="faq border-b border-line">
+        <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5">
+          <H class="font-heading text-[1.25rem] font-semibold leading-snug">{item.q}</H>
+          <Plus class="faq-icon h-6 w-6 flex-none text-green-dark" aria-hidden="true" />
+        </summary>
+        <div class="faq-body">
+          <p class="measure pb-6">{item.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  :global(:root) { interpolate-size: allow-keywords; }
+  summary::-webkit-details-marker { display: none; }
+  .faq-icon { transition: transform var(--duration-brand) var(--ease-brand); }
+  .faq[open] .faq-icon { transform: rotate(45deg); }
+  .faq::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      block-size 200ms var(--ease-brand),
+      opacity 200ms var(--ease-brand),
+      content-visibility 200ms var(--ease-brand) allow-discrete;
+  }
+  .faq[open]::details-content { block-size: auto; opacity: 1; }
+</style>

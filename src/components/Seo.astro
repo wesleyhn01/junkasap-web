@@ -1,0 +1,40 @@
+---
+import { site } from '@/config/site';
+import { routes, languages, type Lang, type PageKey } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | null;
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+const { lang, page, title, description, image = '/og-image.jpg', noindex = false } = Astro.props;
+
+const abs = (p: string) => new URL(p, site.url).href;
+const canonical = page ? abs(routes[page][lang]) : null;
+const ogImage = new URL(image, site.url).href;
+const locales: Record<Lang, string> = { en: 'en_US', es: 'es_US' };
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+{canonical && <link rel="canonical" href={canonical} />}
+{
+  page &&
+    languages.length > 1 &&
+    languages.map((l) => <link rel="alternate" hreflang={l} href={abs(routes[page][l])} />)
+}
+{page && languages.length > 1 && <link rel="alternate" hreflang="x-default" href={abs(routes[page].en)} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={locales[lang]} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />

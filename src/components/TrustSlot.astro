@@ -1,0 +1,29 @@
+---
+// Hidden placeholder for real reviews, ratings, or license and insurance details.
+// Do not add anything here that isn't true and verifiable.
+// To turn it on: set showTrustSlot: true in src/config/site.ts and fill in the markup below.
+import { site } from '@/config/site';
+import { useT, type Lang } from '@/i18n';
+
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+{
+  site.showTrustSlot && (
+    <section class="border-b border-line" aria-labelledby="trust-title">
+      <div class="wrap py-12">
+        <h2 id="trust-title" class="t-h3">{t.trust.title}</h2>
+        {/*
+          Example: add real reviews here, for example:
+          <blockquote class="mt-6 measure">
+            <p>"Review text from a real customer."</p>
+            <footer class="mt-2 text-muted">First name, City (Google review)</footer>
+          </blockquote>
+
+          Or license and insurance details, for example:
+          <p class="mt-6">Licensed in Virginia (license number). Insured for $X.</p>
+        */}
+      </div>
+    </section>
+  )
+}
