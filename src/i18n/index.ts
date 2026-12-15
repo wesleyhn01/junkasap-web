@@ -17,7 +17,8 @@ export function useT(lang: Lang): Dict {
 // Fills {phone}, {email}, {hours} and any extra {tokens} in a string.
 export function fmt(text: string, vars: Record<string, string | number> = {}): string {
   const all: Record<string, string | number> = {
-    phone: site.phoneDisplay,
+    // Keep the phone number on one line inside sentences.
+    phone: site.phoneDisplay.replace(/ /g, '\u00a0').replace(/-/g, '\u2011'),
     email: site.email,
     hours: site.replyHours,
     name: site.name,

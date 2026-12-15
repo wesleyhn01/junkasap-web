@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import { useT, pathFor, type Lang, type PageKey } from '@/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const links: PageKey[] = ['junk', 'staging', 'quote', 'contact'];
+---
+<Base lang={lang} page={null} title={t.meta.notFound.title} description={t.meta.notFound.description} noindex>
+  <section class="wrap py-20 lg:py-32">
+    <p class="eyebrow">404</p>
+    <h1 class="t-display mt-5 max-w-3xl">{t.notFound.title}</h1>
+    <p class="t-lead measure mt-6 text-muted">{t.notFound.text}</p>
+    <a href={pathFor('home', lang)} class="btn btn-primary mt-8">{t.notFound.home}</a>
+    <ul class="mt-10 max-w-md border-t border-line">
+      {links.map((k) => (
+        <li class="border-b border-line">
+          <a href={pathFor(k, lang)} class="link flex min-h-14 items-center">{t.nav[k]}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

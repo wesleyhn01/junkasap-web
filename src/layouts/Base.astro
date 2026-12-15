@@ -35,6 +35,7 @@ const t = useT(lang);
     <Seo lang={lang} page={page} title={title} description={description} noindex={noindex} />
     {schema && <LocalBusinessSchema />}
     <Analytics />
+    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="skip-link">{t.nav.skip}</a>

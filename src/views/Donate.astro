@@ -1,0 +1,50 @@
+---
+import Check from '@lucide/astro/icons/check';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { useT, type Lang } from '@/i18n';
+import heroImg from '@/assets/photos/donate.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const d = t.donate;
+---
+<Base lang={lang} page="donate" title={t.meta.donate.title} description={t.meta.donate.description}>
+  <PageHero lang={lang} eyebrow={d.eyebrow} title={d.title} lead={d.lead} image={heroImg} alt={d.photoAlt} />
+
+  <section class="section" aria-labelledby="streams-title">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <h2 id="streams-title" class="t-h2 lg:col-span-4">{d.streamsTitle}</h2>
+      <ol class="border-t border-ink lg:col-span-8">
+        {d.streams.map((s, i) => (
+          <li class="grid gap-2 border-b border-line py-6 md:grid-cols-12 md:gap-6">
+            <span class="font-heading text-muted md:col-span-1" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="t-h3 md:col-span-4">{s.title}</h3>
+            <p class="text-muted md:col-span-7">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-mist" aria-labelledby="help-title">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <h2 id="help-title" class="t-h2 lg:col-span-4">{d.helpTitle}</h2>
+      <div class="lg:col-span-8">
+        <ul class="grid gap-4">
+          {d.help.map((item) => (
+            <li class="flex gap-3">
+              <Check class="mt-1 h-5 w-5 flex-none text-green-dark" aria-hidden="true" />
+              <span class="measure">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="measure mt-8 text-muted">{d.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
