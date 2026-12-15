@@ -1,0 +1,53 @@
+# Counties and cities we serve.
+# region: nova, dc or md
+# places: towns listed under the county
+# page: set to true to give this area its own page at /service-areas/<id>
+#       (add an "en: intro:" line when you do)
+
+- id: fairfax-county
+  region: nova
+  order: 1
+  name: Fairfax County
+  places: [Fairfax, Reston, Herndon, McLean, Vienna, Springfield, Burke, Centreville, Chantilly, Annandale]
+
+- id: arlington
+  region: nova
+  order: 2
+  name: Arlington
+  places: []
+
+- id: alexandria
+  region: nova
+  order: 3
+  name: Alexandria
+  places: []
+
+- id: loudoun-county
+  region: nova
+  order: 4
+  name: Loudoun County
+  places: [Leesburg, Ashburn, Sterling, Purcellville]
+
+- id: prince-william-county
+  region: nova
+  order: 5
+  name: Prince William County
+  places: [Woodbridge, Manassas, Dale City, Gainesville]
+
+- id: washington-dc
+  region: dc
+  order: 10
+  name: Washington, DC
+  places: [Capitol Hill, Georgetown, Petworth, Navy Yard, Brookland, Anacostia]
+
+- id: montgomery-county
+  region: md
+  order: 20
+  name: Montgomery County
+  places: [Bethesda, Silver Spring, Rockville, Gaithersburg, Germantown, Potomac]
+
+- id: prince-georges-county
+  region: md
+  order: 21
+  name: Prince George's County
+  places: [College Park, Hyattsville, Bowie, Laurel, Upper Marlboro]

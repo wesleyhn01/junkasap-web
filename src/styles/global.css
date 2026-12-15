@@ -1,28 +1,195 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/source-sans-3';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
 
-/* Brand tokens. Change colors here and they update everywhere. */
+/*
+  Brand tokens. Change a color here and it updates everywhere.
+  Contrast checked against WCAG AA:
+    ink on paper ............ 19.8:1
+    ink on green ............  8.7:1   (button text is always ink, never white)
+    green-dark on paper .....  5.0:1   (use this for green text on white)
+    green on ink ............  8.7:1   (green text on black sections)
+    muted on paper ..........  7.8:1
+*/
 @theme {
-  --color-ink: #0a0a0a;        /* text, header, footer, dark sections */
-  --color-paper: #ffffff;      /* main background */
-  --color-green: #22c55e;      /* buttons and highlights. Use black text on it (8.7:1). */
-  --color-green-dark: #15803d; /* green text on white (5.0:1) */
-  --color-line: #e5e5e5;       /* thin borders and dividers */
-  --color-muted: #525252;      /* secondary text on white (7.8:1) */
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-green: #22c55e;
+  --color-green-hover: #16a34a;
+  --color-green-dark: #15803d;
+  --color-muted: #525252;
+  --color-line: #e5e5e5;
+  --color-mist: #f5f5f4;
+  --color-ink-soft: #1c1c1c;
+  --color-on-ink-muted: #b5b5b5;
 
   --font-heading: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
 
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.55;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* One easing curve and duration for all motion on the site. */
   --ease-brand: cubic-bezier(0.2, 0, 0, 1);
+  --duration-brand: 180ms;
 }
 
-html {
-  font-size: 112.5%; /* 18px base */
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  p, li, dd { text-wrap: pretty; }
+  picture { display: contents; }
+  :focus-visible {
+    outline: 3px solid var(--color-green-dark);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-ink :focus-visible { outline-color: var(--color-green); }
+  ::selection { background: var(--color-green); color: var(--color-ink); }
 }
-body {
-  font-family: var(--font-body);
-  color: var(--color-ink);
-  background: var(--color-paper);
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 48rem) { .wrap { padding-inline: 2.5rem; } }
+
+  .section { padding-block: 5rem; }
+  @media (min-width: 64rem) { .section { padding-block: 8rem; } }
+
+  /* Type scale */
+  .t-display {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 48rem) { .t-display { font-size: 3.5rem; } }
+  @media (min-width: 80rem) { .t-display { font-size: 4.25rem; } }
+
+  .t-h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 48rem) { .t-h2 { font-size: 2.75rem; } }
+
+  .t-h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .t-lead { font-size: var(--text-lg); line-height: 1.55; }
+  .measure { max-width: 36rem; }
+
+  /* Links inside running text */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-green);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--duration-brand) var(--ease-brand);
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0 1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-brand) var(--ease-brand),
+      color var(--duration-brand) var(--ease-brand),
+      border-color var(--duration-brand) var(--ease-brand),
+      opacity var(--duration-brand) var(--ease-brand);
+  }
+  .btn:active { opacity: 0.8; }
+  .btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+  .btn-sm { min-height: 3rem; padding: 0 1.125rem; font-size: 1rem; }
+
+  .btn-primary { background: var(--color-green); color: var(--color-ink); }
+  .btn-primary:hover { background: var(--color-green-hover); }
+
+  .btn-outline { border-color: var(--color-ink); color: var(--color-ink); }
+  .btn-outline:hover { background: var(--color-ink); color: var(--color-paper); }
+
+  .btn-outline-light { border-color: rgb(255 255 255 / 0.45); color: var(--color-paper); }
+  .btn-outline-light:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+
+  /* Small label above headings: thin green rule + sentence-case text */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 2px;
+    background: var(--color-green);
+    flex: none;
+  }
+  .on-ink .eyebrow { color: var(--color-on-ink-muted); }
+
+  /* Soft fade for gallery images once they load (only when JS is on). */
+  .js .fade-in { opacity: 0; transition: opacity 240ms var(--ease-brand); }
+  .js .fade-in[data-loaded] { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
 }

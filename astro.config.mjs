@@ -7,7 +7,8 @@ import { site } from './src/config/site.ts';
 export default defineConfig({
   site: site.url,
   output: 'static',
-  trailingSlash: 'ignore',
+  trailingSlash: 'never',
+  build: { format: 'file' },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'es'],

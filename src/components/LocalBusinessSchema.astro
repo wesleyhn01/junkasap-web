@@ -1,0 +1,39 @@
+---
+// LocalBusiness structured data for search engines.
+// Uses the details in src/config/site.ts and the areas in src/content/areas.yaml.
+// Ratings and reviews are left out on purpose. Add them only when they are real.
+import { getCollection } from 'astro:content';
+import { site } from '@/config/site';
+
+const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const stateOf = { nova: 'VA', dc: 'DC', md: 'MD' } as const;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  description: 'Junk removal, cleanouts and home staging support in Northern Virginia, Washington DC and Maryland.',
+  url: site.url,
+  telephone: site.phoneHref,
+  email: site.email,
+  image: `${site.url}/og-image.jpg`,
+  areaServed: [
+    ...site.regions.map((name) => ({ '@type': 'Place', name })),
+    ...areas.map((a) => ({
+      '@type': a.data.name.includes('County') ? 'AdministrativeArea' : 'City',
+      name: a.data.region === 'dc' ? a.data.name : `${a.data.name}, ${stateOf[a.data.region]}`,
+    })),
+  ],
+  openingHoursSpecification: site.hours
+    .filter((h) => h.opens && h.closes)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days,
+      opens: h.opens,
+      closes: h.closes,
+    })),
+  knowsLanguage: ['en', 'es'],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

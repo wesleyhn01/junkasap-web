@@ -1,0 +1,24 @@
+---
+// Sticky Call and Text buttons at the bottom of the screen on phones.
+import Phone from '@lucide/astro/icons/phone';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import { site } from '@/config/site';
+import { useT, fmt, type Lang } from '@/i18n';
+
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+<div class="call-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-paper px-4 pt-2 md:hidden">
+  <a href={`tel:${site.phoneHref}`} class="btn btn-primary" aria-label={fmt(t.cta.callNumber)} data-loc="call-bar">
+    <Phone aria-hidden="true" />
+    {t.cta.callShort}
+  </a>
+  <a href={`sms:${site.phoneHref}`} class="btn btn-outline" aria-label={fmt(t.cta.textAria)} data-loc="call-bar">
+    <MessageSquare aria-hidden="true" />
+    {t.cta.textShort}
+  </a>
+</div>
+
+<style>
+  .call-bar { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+</style>

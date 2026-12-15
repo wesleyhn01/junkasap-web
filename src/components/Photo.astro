@@ -1,0 +1,36 @@
+---
+// All site photos go through this component so they share one crop ratio (4:3)
+// and get resized and converted to modern formats at build time.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+  fade?: boolean;
+  ratio?: '4/3' | '1/1' | 'none';
+  class?: string;
+}
+const { src, alt, sizes = '(min-width: 1024px) 50vw, 100vw', priority = false, fade = false, ratio = '4/3', class: className = '' } = Astro.props;
+---
+<Picture
+  src={src}
+  alt={alt}
+  widths={[480, 800, 1200, 1600]}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  quality={70}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding={priority ? 'sync' : 'async'}
+  class:list={[
+    'block w-full bg-mist object-cover',
+    ratio === '4/3' && 'aspect-[4/3]',
+    ratio === '1/1' && 'aspect-square',
+    fade && 'fade-in',
+    className,
+  ]}
+  onload={fade ? "this.dataset.loaded=''" : undefined}
+/>

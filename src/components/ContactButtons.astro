@@ -1,0 +1,36 @@
+---
+// Group of "Get a free quote", "Call us" and "Text us" buttons.
+import Phone from '@lucide/astro/icons/phone';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import { site } from '@/config/site';
+import { useT, fmt, pathFor, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  tone?: 'on-paper' | 'on-ink';
+  quote?: boolean;
+  loc: string; // where on the page, sent with analytics events
+}
+const { lang, tone = 'on-paper', quote = true, loc } = Astro.props;
+const t = useT(lang);
+const outline = tone === 'on-ink' ? 'btn-outline-light' : 'btn-outline';
+---
+<div class="flex w-full max-w-xl flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+  {
+    quote && (
+      <a href={pathFor('quote', lang)} class="btn btn-primary" data-track="quote_click" data-loc={loc}>
+        {t.cta.quote}
+      </a>
+    )
+  }
+  <div class="grid grid-cols-2 gap-3 sm:flex">
+    <a href={`tel:${site.phoneHref}`} class:list={['btn', quote ? outline : 'btn-primary']} data-loc={loc}>
+      <Phone aria-hidden="true" />
+      {t.cta.call}
+    </a>
+    <a href={`sms:${site.phoneHref}`} class:list={['btn', outline]} aria-label={fmt(t.cta.textAria)} data-loc={loc}>
+      <MessageSquare aria-hidden="true" />
+      {t.cta.text}
+    </a>
+  </div>
+</div>

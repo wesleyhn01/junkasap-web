@@ -1,0 +1,66 @@
+---
+import '@/styles/global.css';
+import spaceGrotesk from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import sourceSans from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
+import Seo from '@/components/Seo.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import MobileCallBar from '@/components/MobileCallBar.astro';
+import Analytics from '@/components/Analytics.astro';
+import LocalBusinessSchema from '@/components/LocalBusinessSchema.astro';
+import { useT, type Lang, type PageKey } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | null;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: boolean;
+}
+const { lang, page, title, description, noindex, schema = false } = Astro.props;
+const t = useT(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preload" href={spaceGrotesk} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSans} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <Seo lang={lang} page={page} title={title} description={description} noindex={noindex} />
+    {schema && <LocalBusinessSchema />}
+    <Analytics />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t.nav.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} page={page} />
+    <MobileCallBar lang={lang} />
+  </body>
+</html>
+
+<style is:global>
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 48rem) { body { padding-bottom: 0; } }
+  main:focus { outline: none; }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 50;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-green);
+    color: var(--color-ink);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+  }
+  .skip-link:focus { top: 1rem; }
+</style>
