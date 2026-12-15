@@ -2,7 +2,7 @@
 // To add a page: add a key here, then create the page files in src/pages and src/pages/es.
 export const routes = {
   home: { en: '/', es: '/es' },
-  junk: { en: '/junk-removal', es: '/es/recogida-de-basura' },
+  junk: { en: '/junk-removal', es: '/es/retiro-de-basura' },
   staging: { en: '/staging', es: '/es/staging' },
   partners: { en: '/partners', es: '/es/socios' },
   gallery: { en: '/gallery', es: '/es/galeria' },
