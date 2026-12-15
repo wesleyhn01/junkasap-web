@@ -200,7 +200,7 @@ const privacyHtml = fmt(f.privacy, {
   <div class="form-result form-result-error hidden" role="alert" tabindex="-1" data-error>
     <h3 class="t-h3">{f.errorTitle}</h3>
     <p class="mt-2">{fmt(f.errorText)}</p>
-    <div class="mt-5 grid grid-cols-2 gap-3 sm:flex">
+    <div class="mt-5 grid gap-3 min-[400px]:grid-cols-2 sm:flex">
       <a href={`tel:${site.phoneHref}`} class="btn btn-primary" data-loc="form-error">
         <Phone aria-hidden="true" />
         {t.cta.call}
