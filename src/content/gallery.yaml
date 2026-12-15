@@ -15,6 +15,10 @@
     title: Garage cleanout
     beforeAlt: A two-car garage filled with boxes, bikes and old furniture
     afterAlt: The same garage, empty and swept
+  es:
+    title: Vaciado de garaje
+    beforeAlt: Un garaje para dos carros lleno de cajas, bicicletas y muebles viejos
+    afterAlt: El mismo garaje, vacío y barrido
 
 - id: basement
   category: cleanouts
@@ -25,6 +29,10 @@
     title: Basement cleanout
     beforeAlt: A basement with stacked boxes, an old couch and shelving
     afterAlt: The same basement with everything removed
+  es:
+    title: Vaciado de sótano
+    beforeAlt: Un sótano con cajas apiladas, un sofá viejo y repisas
+    afterAlt: El mismo sótano sin nada
 
 - id: estate
   category: cleanouts
@@ -35,6 +43,10 @@
     title: Estate cleanout
     beforeAlt: A bedroom full of furniture, clothes and boxes
     afterAlt: The same bedroom, cleared out
+  es:
+    title: Vaciado de casa
+    beforeAlt: Un cuarto lleno de muebles, ropa y cajas
+    afterAlt: El mismo cuarto, vacío
 
 - id: staging-living
   category: staging
@@ -45,6 +57,10 @@
     title: Staging move-out
     beforeAlt: A staged living room with a sofa, chairs and rug
     afterAlt: The same living room after the staging furniture was moved out
+  es:
+    title: Retiro de muebles de staging
+    beforeAlt: Una sala preparada para la venta con sofá, sillas y alfombra
+    afterAlt: La misma sala después de recoger los muebles de staging
 
 - id: furniture
   category: junk
@@ -55,6 +71,10 @@
     title: Furniture removal
     beforeAlt: An old sectional sofa and a recliner in a family room
     afterAlt: The same family room with the sofa and recliner gone
+  es:
+    title: Retiro de muebles
+    beforeAlt: Un sofá seccional viejo y un sillón reclinable en una sala
+    afterAlt: La misma sala sin el sofá ni el sillón
 
 - id: yard
   category: junk
@@ -65,3 +85,7 @@
     title: Shed and yard debris
     beforeAlt: An old wooden shed and a pile of yard debris
     afterAlt: The same backyard with the shed and debris removed
+  es:
+    title: Cobertizo y desechos del patio
+    beforeAlt: Un cobertizo de madera viejo y un montón de desechos del patio
+    afterAlt: El mismo patio sin el cobertizo ni los desechos
