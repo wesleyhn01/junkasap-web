@@ -43,4 +43,20 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { services, areas, faqs };
+// Before and after photos. Edit src/content/gallery.yaml.
+const shot = z.object({ title: z.string(), beforeAlt: z.string(), afterAlt: z.string() });
+const gallery = defineCollection({
+  loader: file('src/content/gallery.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      category: z.enum(['junk', 'cleanouts', 'staging']),
+      order: z.number(),
+      featured: z.boolean().default(false),
+      before: image(),
+      after: image(),
+      en: shot,
+      es: shot.optional(),
+    }),
+});
+
+export const collections = { services, areas, faqs, gallery };

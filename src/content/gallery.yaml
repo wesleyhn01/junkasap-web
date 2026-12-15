@@ -1,0 +1,67 @@
+# Before and after photos.
+# Put the photos in src/assets/photos/gallery/ and point to them here.
+# Use the same crop for both photos (4:3, landscape), taken from the same spot.
+# category: junk, cleanouts or staging
+# featured: true shows the job on the home page (the first one is shown)
+# Add Spanish text under "es". If it is missing, the English text is used.
+
+- id: garage
+  category: cleanouts
+  order: 1
+  featured: true
+  before: ../assets/photos/gallery/garage-before.jpg
+  after: ../assets/photos/gallery/garage-after.jpg
+  en:
+    title: Garage cleanout
+    beforeAlt: A two-car garage filled with boxes, bikes and old furniture
+    afterAlt: The same garage, empty and swept
+
+- id: basement
+  category: cleanouts
+  order: 2
+  before: ../assets/photos/gallery/basement-before.jpg
+  after: ../assets/photos/gallery/basement-after.jpg
+  en:
+    title: Basement cleanout
+    beforeAlt: A basement with stacked boxes, an old couch and shelving
+    afterAlt: The same basement with everything removed
+
+- id: estate
+  category: cleanouts
+  order: 3
+  before: ../assets/photos/gallery/estate-before.jpg
+  after: ../assets/photos/gallery/estate-after.jpg
+  en:
+    title: Estate cleanout
+    beforeAlt: A bedroom full of furniture, clothes and boxes
+    afterAlt: The same bedroom, cleared out
+
+- id: staging-living
+  category: staging
+  order: 4
+  before: ../assets/photos/gallery/staging-living-before.jpg
+  after: ../assets/photos/gallery/staging-living-after.jpg
+  en:
+    title: Staging move-out
+    beforeAlt: A staged living room with a sofa, chairs and rug
+    afterAlt: The same living room after the staging furniture was moved out
+
+- id: furniture
+  category: junk
+  order: 5
+  before: ../assets/photos/gallery/furniture-before.jpg
+  after: ../assets/photos/gallery/furniture-after.jpg
+  en:
+    title: Furniture removal
+    beforeAlt: An old sectional sofa and a recliner in a family room
+    afterAlt: The same family room with the sofa and recliner gone
+
+- id: yard
+  category: junk
+  order: 6
+  before: ../assets/photos/gallery/yard-before.jpg
+  after: ../assets/photos/gallery/yard-after.jpg
+  en:
+    title: Shed and yard debris
+    beforeAlt: An old wooden shed and a pile of yard debris
+    afterAlt: The same backyard with the shed and debris removed
