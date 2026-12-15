@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import BeforeAfter from '@/components/BeforeAfter.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { useT, type Lang } from '@/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const g = t.gallery;
+const items = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+const filters = [['all', g.all], ...(['junk', 'cleanouts', 'staging'] as const).map((c) => [c, g.categories[c]])];
+---
+<Base lang={lang} page="gallery" title={t.meta.gallery.title} description={t.meta.gallery.description}>
+  <section class="wrap pb-8 pt-12 md:pt-16 lg:pt-24">
+    <p class="eyebrow">{g.eyebrow}</p>
+    <h1 class="t-display mt-5 max-w-4xl">{g.title}</h1>
+    <p class="t-lead measure mt-6 text-muted">{g.lead}</p>
+  </section>
+
+  <section class="wrap pb-20 lg:pb-28" data-gallery>
+    <div class="flex flex-wrap items-center gap-2 border-b border-line pb-6" role="group" aria-label={g.filterLabel}>
+      {filters.map(([value, label], i) => (
+        <button type="button" class="filter btn btn-sm" data-filter={value} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <ul class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, i) => (
+        <li data-category={item.data.category}>
+          <BeforeAfter lang={lang} item={item} priority={i < 2} />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10 hidden text-muted" data-empty>{g.empty}</p>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .filter { border-color: var(--color-line); color: var(--color-ink); }
+  .filter:hover { border-color: var(--color-ink); }
+  .filter[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gallery]');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = root.querySelectorAll<HTMLElement>('[data-category]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        items.forEach((li) => {
+          const show = f === 'all' || li.dataset.category === f;
+          li.hidden = !show;
+          if (show) shown++;
+        });
+        empty?.classList.toggle('hidden', shown > 0);
+      }),
+    );
+  }
+</script>
