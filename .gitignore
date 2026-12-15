@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.lighthouseci/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# local notes
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+PROJECT_BRIEF.md
+NOTES.md
