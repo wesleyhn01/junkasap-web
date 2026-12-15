@@ -79,7 +79,7 @@
     "sendPhotos": "Send photos",
     "seeWork": "See our work",
     "callNumber": "Call {phone}",
-    "textAria": "Send a text message to {phone}"
+    "textAria": "Text us at {phone}"
   },
   "common": {
     "phone": "Phone",
