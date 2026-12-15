@@ -1,0 +1,37 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import AreaList from '@/components/AreaList.astro';
+import ContactButtons from '@/components/ContactButtons.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { useT, type Lang } from '@/i18n';
+import heroImg from '@/assets/photos/service-areas.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const a = t.areas;
+---
+<Base lang={lang} page="areas" title={t.meta.areas.title} description={t.meta.areas.description} schema>
+  <PageHero lang={lang} eyebrow={a.eyebrow} title={a.title} lead={a.lead} image={heroImg} alt={a.photoAlt} />
+
+  <section class="section" aria-label={a.eyebrow}>
+    <div class="wrap">
+      <AreaList lang={lang} detail />
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="not-listed-title">
+    <div class="wrap grid gap-6 py-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="lg:col-span-7">
+        <h2 id="not-listed-title" class="t-h3">{a.notListedTitle}</h2>
+        <p class="mt-2 text-muted">{a.notListedText}</p>
+      </div>
+      <div class="lg:col-span-5 lg:flex lg:justify-end">
+        <ContactButtons lang={lang} quote={false} loc="areas" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

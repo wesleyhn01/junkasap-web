@@ -1,0 +1,34 @@
+---
+// Page for a single county or city. Turned on per area with page: true in src/content/areas.yaml.
+import type { CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { useT, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  area: CollectionEntry<'areas'>;
+}
+const { lang, area } = Astro.props;
+const t = useT(lang);
+const { name, places, region } = area.data;
+const intro = (lang === 'es' && area.data.es?.intro) || area.data.en?.intro || t.areas.regionIntro[region];
+const title = lang === 'es' ? `Recogida de basura en ${name}` : `Junk removal in ${name}`;
+---
+<Base lang={lang} page={null} title={`${title} | JunkASAP`} description={intro}>
+  <PageHero lang={lang} eyebrow={t.areas.regions[region]} title={title} lead={intro} />
+  {
+    places.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <h2 class="t-h3">{t.areas.includes}</h2>
+          <ul class="mt-4 grid gap-x-8 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+            {places.map((p) => <li class="border-b border-line py-3">{p}</li>)}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+  <CtaBand lang={lang} />
+</Base>

@@ -1,0 +1,12 @@
+---
+// Individual area pages. Only areas with page: true in src/content/areas.yaml get a page.
+import { getCollection } from 'astro:content';
+import AreaPage from '@/views/AreaPage.astro';
+
+export async function getStaticPaths() {
+  const areas = await getCollection('areas', (a) => a.data.page);
+  return areas.map((area) => ({ params: { area: area.id }, props: { area } }));
+}
+const { area } = Astro.props;
+---
+<AreaPage lang="en" area={area} />

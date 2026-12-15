@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import FaqList from '@/components/FaqList.astro';
+import ContactButtons from '@/components/ContactButtons.astro';
+import { useT, pick, type Lang } from '@/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order).map((f) => pick(f.data, lang));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base lang={lang} page="faq" title={t.meta.faq.title} description={t.meta.faq.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
+  <PageHero lang={lang} eyebrow={t.faq.eyebrow} title={t.faq.title} lead={t.faq.lead} buttons={false} />
+
+  <section class="section pt-12 lg:pt-16">
+    <div class="wrap grid lg:grid-cols-12">
+      <div class="lg:col-span-9">
+        <FaqList items={faqs} headingLevel="h2" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line" aria-labelledby="more-title">
+    <div class="wrap grid gap-6 py-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div class="lg:col-span-6">
+        <h2 id="more-title" class="t-h3">{t.faq.moreTitle}</h2>
+        <p class="mt-2 text-muted">{t.faq.moreText}</p>
+      </div>
+      <div class="lg:col-span-6 lg:flex lg:justify-end">
+        <ContactButtons lang={lang} loc="faq" />
+      </div>
+    </div>
+  </section>
+</Base>

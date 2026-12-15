@@ -49,7 +49,6 @@
       "description": "We could not find that page."
     }
   },
-
   "nav": {
     "home": "Home",
     "junk": "Junk removal",
@@ -70,7 +69,6 @@
     "switchLang": "Español",
     "switchLangLabel": "Ver esta página en español"
   },
-
   "cta": {
     "call": "Call us",
     "text": "Text us",
@@ -83,7 +81,6 @@
     "callNumber": "Call {phone}",
     "textAria": "Send a text message to {phone}"
   },
-
   "common": {
     "phone": "Phone",
     "email": "Email",
@@ -94,7 +91,6 @@
     "donateRecycle": "We donate and recycle when we can",
     "noPrices": "We don't list prices because every job is different. Send photos and we'll reply with a price before we start."
   },
-
   "home": {
     "hero": {
       "eyebrow": "Junk removal and cleanouts",
@@ -162,7 +158,6 @@
       "text": "Tell us what you want removed. We'll reply with a price, usually within {hours} hours during business hours."
     }
   },
-
   "junk": {
     "eyebrow": "Junk removal",
     "title": "Junk removal for homes and businesses",
@@ -184,9 +179,14 @@
       "Asbestos",
       "Medical waste"
     ],
-    "cantNote": "Not sure about an item? Send us a photo and ask."
+    "cantNote": "Not sure about an item? Send us a photo and ask.",
+    "groups": {
+      "household": "Household items",
+      "cleanouts": "Cleanouts",
+      "outdoor": "Outdoor and construction",
+      "business": "Businesses"
+    }
   },
-
   "staging": {
     "eyebrow": "Staging support",
     "title": "Moving and hauling for home stagers and real estate agents",
@@ -247,9 +247,9 @@
     ],
     "partnerTitle": "Work with stagers or agents often?",
     "partnerText": "Tell us about your business. We'll set up a simple way for you to book us.",
-    "partnerLink": "Become a partner"
+    "partnerLink": "Become a partner",
+    "chainStep": "Step {n}"
   },
-
   "partners": {
     "eyebrow": "For realtors and stagers",
     "title": "A junk removal partner for real estate agents and home stagers",
@@ -278,7 +278,6 @@
     "formText": "Tell us about your business and how you'd like to work together. We'll contact you within {hours} hours during business hours.",
     "callInstead": "Prefer to talk? Call or text {phone}."
   },
-
   "gallery": {
     "eyebrow": "Before and after",
     "title": "Before and after photos of our work",
@@ -297,7 +296,6 @@
     "previewText": "Photos from recent jobs.",
     "empty": "No photos in this group yet."
   },
-
   "areas": {
     "eyebrow": "Service areas",
     "title": "Junk removal across Northern Virginia, DC and Maryland",
@@ -313,9 +311,10 @@
       "dc": "Junk removal in Washington DC, in every ward and neighborhood.",
       "md": "Junk removal in Montgomery and Prince George's counties in Maryland."
     },
-    "includes": "Includes"
+    "includes": "Includes",
+    "notListedTitle": "Don't see your town?",
+    "notListedText": "Call or text us with your ZIP code. We may still be able to help."
   },
-
   "donate": {
     "eyebrow": "Donate and recycle",
     "title": "How we keep items out of the landfill",
@@ -352,7 +351,6 @@
     ],
     "note": "Donation centers decide what they accept, so we can't promise that a certain item will be donated."
   },
-
   "faq": {
     "eyebrow": "FAQ",
     "title": "Questions and answers",
@@ -360,7 +358,6 @@
     "moreTitle": "Still have a question?",
     "moreText": "Call or text us. We'll answer."
   },
-
   "contact": {
     "eyebrow": "Contact",
     "title": "Call, text or email us",
@@ -373,9 +370,10 @@
     "emailText": "Email works too. We usually reply faster to calls and texts.",
     "formTitle": "Prefer a form?",
     "formText": "Fill out our quote form and upload up to 6 photos.",
-    "areaTitle": "Where we work"
+    "areaTitle": "Where we work",
+    "formLink": "Go to the quote form",
+    "emailButton": "Email us"
   },
-
   "quote": {
     "eyebrow": "Free quote",
     "title": "Get a free quote",
@@ -388,7 +386,6 @@
     ],
     "asideCall": "Rather call or text? Use {phone}."
   },
-
   "form": {
     "name": "Your name",
     "phone": "Phone number",
@@ -440,7 +437,6 @@
     "privacyLink": "privacy policy",
     "honeypot": "Leave this field empty"
   },
-
   "privacy": {
     "eyebrow": "Privacy",
     "title": "Privacy policy",
@@ -486,13 +482,11 @@
       }
     ]
   },
-
   "notFound": {
     "title": "We couldn't find that page.",
     "text": "The link may be old or typed wrong. Try one of these pages instead.",
     "home": "Go to the home page"
   },
-
   "footer": {
     "about": "Junk removal, cleanouts and staging support in Northern Virginia, Washington DC and Maryland.",
     "services": "Services",
@@ -500,7 +494,6 @@
     "contact": "Contact",
     "rights": "All rights reserved."
   },
-
   "trust": {
     "title": "What customers say"
   }
