@@ -1,0 +1,333 @@
+---
+// Quote form (type="quote") and partner inquiry form (type="partner").
+// Both send to the Google Apps Script web app set in PUBLIC_QUOTE_ENDPOINT.
+// See integrations/apps-script/README.md for the server side.
+import ImagePlus from '@lucide/astro/icons/image-plus';
+import AlertCircle from '@lucide/astro/icons/info';
+import Phone from '@lucide/astro/icons/phone';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import { site } from '@/config/site';
+import { useT, fmt, pathFor, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  type?: 'quote' | 'partner';
+}
+const { lang, type = 'quote' } = Astro.props;
+const t = useT(lang);
+const f = t.form;
+const id = (name: string) => `${type}-${name}`;
+const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT ?? '';
+const today = new Date().toISOString().slice(0, 10);
+
+// Messages the browser script needs.
+const messages = {
+  errors: f.errors,
+  photosSelected: f.photosSelected,
+  photoRemove: f.photoRemove,
+  photosTooMany: f.photosTooMany,
+  photosTooBig: f.photosTooBig,
+  sending: f.sending,
+};
+const privacyHtml = fmt(f.privacy, {
+  link: `<a class="link" href="${pathFor('privacy', lang)}">${f.privacyLink}</a>`,
+});
+---
+<div class="quote-form" data-form-root>
+  <form
+    novalidate
+    data-endpoint={endpoint}
+    data-type={type}
+    data-lang={lang}
+    data-messages={JSON.stringify(messages)}
+    class="grid gap-7"
+  >
+    <div class="form-summary hidden" role="alert" tabindex="-1" data-summary>
+      <AlertCircle class="h-5 w-5 flex-none" aria-hidden="true" />
+      <span>{f.errorSummary}</span>
+    </div>
+
+    <!-- Spam trap: people never see or fill this field. -->
+    <div class="hp" aria-hidden="true">
+      <label for={id('website')}>{f.honeypot}</label>
+      <input type="text" id={id('website')} name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label for={id('name')}>{f.name}</label>
+      <input id={id('name')} name="name" type="text" autocomplete="name" required data-rule="name" />
+    </div>
+
+    {
+      type === 'partner' && (
+        <>
+          <div class="field">
+            <label for={id('company')}>
+              {f.company} <span class="opt">({f.optional})</span>
+            </label>
+            <input id={id('company')} name="company" type="text" autocomplete="organization" />
+          </div>
+          <fieldset class="field">
+            <legend>{f.role}</legend>
+            <div class="choices">
+              {[['agent', f.roleAgent], ['stager', f.roleStager], ['other', f.roleOther]].map(([value, label], i) => (
+                <label class="choice">
+                  <input type="radio" name="role" value={value} checked={i === 0} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </>
+      )
+    }
+
+    <div class="grid gap-7 md:grid-cols-2 md:gap-6">
+      <div class="field">
+        <label for={id('phone')}>{f.phone}</label>
+        <input id={id('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-rule="phone" />
+      </div>
+      <div class="field">
+        <label for={id('email')}>
+          {f.email} {type === 'quote' && <span class="opt">({f.optional})</span>}
+        </label>
+        <input
+          id={id('email')}
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          required={type === 'partner'}
+          data-rule="email"
+        />
+      </div>
+    </div>
+
+    {
+      type === 'quote' && (
+        <>
+          <div class="field md:max-w-[50%] md:pr-3">
+            <label for={id('zip')}>{f.zip}</label>
+            <p class="hint" id={id('zip-hint')}>{f.zipHint}</p>
+            <input
+              id={id('zip')}
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              pattern="[0-9]{5}"
+              required
+              data-rule="zip"
+              aria-describedby={id('zip-hint')}
+            />
+          </div>
+
+          <div class="field">
+            <label for={id('items')}>{f.items}</label>
+            <p class="hint" id={id('items-hint')}>{f.itemsHint}</p>
+            <textarea id={id('items')} name="items" rows="4" required data-rule="items" aria-describedby={id('items-hint')} />
+          </div>
+
+          <div class="field md:max-w-[50%] md:pr-3">
+            <label for={id('date')}>{f.date}</label>
+            <p class="hint" id={id('date-hint')}>{f.dateHint}</p>
+            <input id={id('date')} name="date" type="date" min={today} aria-describedby={id('date-hint')} />
+          </div>
+
+          <div class="field">
+            <span class="label" id={id('photos-label')}>
+              {f.photos}
+            </span>
+            <p class="hint" id={id('photos-hint')}>{f.photosHint}</p>
+            <input
+              id={id('photos')}
+              type="file"
+              accept="image/*"
+              multiple
+              class="sr-only"
+              data-photos-input
+              aria-labelledby={id('photos-label')}
+              aria-describedby={id('photos-hint')}
+            />
+            <label for={id('photos')} class="btn btn-outline w-full sm:w-auto" data-photos-button>
+              <ImagePlus aria-hidden="true" />
+              {f.photosButton}
+            </label>
+            <p class="hint mt-3 hidden" aria-live="polite" data-photos-status />
+            <ul class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" data-photos-list />
+          </div>
+        </>
+      )
+    }
+
+    {
+      type === 'partner' && (
+        <div class="field">
+          <label for={id('message')}>{f.message}</label>
+          <p class="hint" id={id('message-hint')}>{f.messageHint}</p>
+          <textarea id={id('message')} name="message" rows="5" required data-rule="message" aria-describedby={id('message-hint')} />
+        </div>
+      )
+    }
+
+    <fieldset class="field" data-rule="contactMethod">
+      <legend>{f.contactMethod}</legend>
+      <div class="choices">
+        {[['text', f.contactText], ['call', f.contactCall], ['email', f.contactEmail]].map(([value, label]) => (
+          <label class="choice">
+            <input type="radio" name="contactMethod" value={value} checked={value === 'text'} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div>
+      <button type="submit" class="btn btn-primary w-full sm:w-auto sm:min-w-64" data-submit>
+        {type === 'quote' ? f.submit : f.submitPartner}
+      </button>
+      <p class="mt-4 text-sm text-muted" set:html={privacyHtml} />
+    </div>
+  </form>
+
+  <div class="form-result hidden" role="status" tabindex="-1" data-success>
+    <h3 class="t-h3">{f.successTitle}</h3>
+    <p class="mt-2">{fmt(f.successText)}</p>
+  </div>
+
+  <div class="form-result form-result-error hidden" role="alert" tabindex="-1" data-error>
+    <h3 class="t-h3">{f.errorTitle}</h3>
+    <p class="mt-2">{fmt(f.errorText)}</p>
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:flex">
+      <a href={`tel:${site.phoneHref}`} class="btn btn-primary" data-loc="form-error">
+        <Phone aria-hidden="true" />
+        {t.cta.call}
+      </a>
+      <a href={`sms:${site.phoneHref}`} class="btn btn-outline" data-loc="form-error">
+        <MessageSquare aria-hidden="true" />
+        {t.cta.text}
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .field { display: grid; gap: 0.5rem; min-width: 0; }
+  .field label:not(.choice):not(.btn),
+  .field legend,
+  .field .label {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.125rem;
+    padding: 0;
+  }
+  .field legend { margin-bottom: 0.5rem; }
+  .opt { font-family: var(--font-body); font-weight: 400; color: var(--color-muted); }
+  .hint { font-size: 1rem; color: var(--color-muted); margin-top: -0.25rem; }
+
+  input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.875rem 1rem;
+    font: inherit;
+    font-size: 1.125rem; /* 18px also stops iOS from zooming in */
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: 1.5px solid #737373;
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-brand) var(--ease-brand);
+    appearance: none;
+  }
+  textarea { resize: vertical; line-height: 1.5; }
+  input:hover, textarea:hover { border-color: var(--color-ink); }
+  input:focus-visible, textarea:focus-visible { border-color: var(--color-ink); outline-offset: 2px; }
+  [aria-invalid='true'] { border-color: #b91c1c !important; }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0 1.25rem;
+    border: 1.5px solid #737373;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--duration-brand) var(--ease-brand), background-color var(--duration-brand) var(--ease-brand);
+  }
+  .choice:hover { border-color: var(--color-ink); }
+  .choice:has(input:checked) { border-color: var(--color-ink); background: var(--color-mist); box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--color-ink); margin: 0; }
+
+  .field-error {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    color: #b91c1c;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .form-summary {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border: 1.5px solid #b91c1c;
+    border-left-width: 4px;
+    border-radius: var(--radius-md);
+    color: #b91c1c;
+    font-weight: 600;
+  }
+  .form-summary.hidden, .form-result.hidden { display: none; }
+
+  .form-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1.5px solid var(--color-ink);
+    border-left: 4px solid var(--color-green);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+  }
+  .form-result-error { border-left-color: #b91c1c; }
+
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  :global([data-photos-list] li) { position: relative; }
+  :global([data-photos-list] img) { aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: var(--radius-sm); background: var(--color-mist); }
+  :global([data-photos-list] button) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0.25rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  :global([data-photos-list] button span) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+  [data-photos-button] { cursor: pointer; }
+  :global(.sr-only:focus-visible + [data-photos-button]) { outline: 3px solid var(--color-green-dark); outline-offset: 3px; }
+</style>
+
+<script>
+  import { initQuoteForms } from '@/scripts/quote-form';
+  initQuoteForms();
+</script>
