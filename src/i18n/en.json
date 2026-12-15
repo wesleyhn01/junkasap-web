@@ -196,7 +196,7 @@
     "chain": [
       {
         "role": "Real estate agent",
-        "text": "Lists the home and brings in a stager."
+        "text": "Lists the home and hires a stager."
       },
       {
         "role": "Home stager",
@@ -259,7 +259,7 @@
     "why": [
       {
         "title": "Quick turnaround before photos",
-        "text": "We can often come the same day or the next day, so a slow cleanout doesn't push back your listing."
+        "text": "We can often come the same day or the next day, so a slow cleanout doesn't delay your listing."
       },
       {
         "title": "One call handles it",
