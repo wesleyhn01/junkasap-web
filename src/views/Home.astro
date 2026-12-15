@@ -9,6 +9,7 @@ import FaqList from '@/components/FaqList.astro';
 import AreaList from '@/components/AreaList.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import TrustSlot from '@/components/TrustSlot.astro';
+import BeforeAfter from '@/components/BeforeAfter.astro';
 import { site } from '@/config/site';
 import { useT, fmt, pathFor, pick, type Lang } from '@/i18n';
 import heroImg from '@/assets/photos/hero.jpg';
@@ -27,6 +28,8 @@ const faqs = (await getCollection('faqs'))
   .filter((f) => f.data.home)
   .sort((a, b) => a.data.order - b.data.order)
   .map((f) => pick(f.data, lang));
+const gallery = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
+const featured = gallery.find((g) => g.data.featured) ?? gallery[0];
 ---
 <Base lang={lang} page="home" title={t.meta.home.title} description={t.meta.home.description} schema>
   <!-- Hero -->
@@ -175,6 +178,29 @@ const faqs = (await getCollection('faqs'))
       </div>
     </div>
   </section>
+
+  <!-- Before and after -->
+  {
+    featured && (
+      <section class="on-ink bg-ink text-paper" aria-labelledby="ba-title">
+        <div class="wrap py-20 lg:py-28">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="eyebrow">{t.gallery.eyebrow}</p>
+              <h2 id="ba-title" class="t-h2 mt-5">{t.gallery.previewTitle}</h2>
+              <p class="mt-4 text-on-ink-muted">{t.gallery.lead}</p>
+            </div>
+            <a href={pathFor('gallery', lang)} class="btn btn-outline-light self-start md:self-auto">
+              {t.cta.seeWork}
+            </a>
+          </div>
+          <div class="-mx-6 mt-10 md:mx-0">
+            <BeforeAfter lang={lang} item={featured} sizes="(min-width: 1216px) 1136px, 100vw" />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Service areas -->
   <section class="section bg-mist" aria-labelledby="areas-title">
