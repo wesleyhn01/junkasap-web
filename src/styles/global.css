@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/source-sans-3';
+
+/* Brand tokens. Change colors here and they update everywhere. */
+@theme {
+  --color-ink: #0a0a0a;        /* text, header, footer, dark sections */
+  --color-paper: #ffffff;      /* main background */
+  --color-green: #22c55e;      /* buttons and highlights. Use black text on it (8.7:1). */
+  --color-green-dark: #15803d; /* green text on white (5.0:1) */
+  --color-line: #e5e5e5;       /* thin borders and dividers */
+  --color-muted: #525252;      /* secondary text on white (7.8:1) */
+
+  --font-heading: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  font-size: 112.5%; /* 18px base */
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
