@@ -1,17 +1,18 @@
 import en from './en.json';
+import es from './es.json';
 import { site } from '@/config/site';
 import { routes, type PageKey } from './routes';
 
 export type Lang = 'en' | 'es';
 export type Dict = typeof en;
 
-// Languages that are live on the site. Spanish is added when its text is ready.
-export const languages: Lang[] = ['en'];
+// Languages that are live on the site.
+export const languages: Lang[] = ['en', 'es'];
 
-const dicts: Partial<Record<Lang, Dict>> = { en };
+const dicts: Record<Lang, Dict> = { en, es };
 
 export function useT(lang: Lang): Dict {
-  return dicts[lang] ?? en;
+  return dicts[lang];
 }
 
 // Fills {phone}, {email}, {hours} and any extra {tokens} in a string.

@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "home": {
+      "title": "Retiro de basura en el norte de Virginia, DC y Maryland | JunkASAP",
+      "description": "Retiro de basura, muebles y limpieza de casas en el norte de Virginia, Washington DC y Maryland. Mándenos fotos y le damos un precio gratis. Muchas veces podemos ir el mismo día."
+    },
+    "junk": {
+      "title": "Retiro de muebles, electrodomésticos y basura | JunkASAP",
+      "description": "Retiramos muebles, electrodomésticos, colchones, jacuzzis, cobertizos y escombros. Vaciamos garajes, sótanos, casas y oficinas en el norte de Virginia, DC y Maryland."
+    },
+    "staging": {
+      "title": "Mudanzas y limpieza para home staging | JunkASAP",
+      "description": "Llevamos y recogemos los muebles de staging, vaciamos casas antes de ponerlas a la venta y sacamos lo que dejan los vendedores. Norte de Virginia, DC y Maryland."
+    },
+    "partners": {
+      "title": "Retiro de basura para agentes inmobiliarios y stagers | JunkASAP",
+      "description": "Agentes inmobiliarios y stagers: con una llamada dejamos la casa vacía antes de las fotos del anuncio. Norte de Virginia, DC y Maryland."
+    },
+    "gallery": {
+      "title": "Fotos de antes y después de nuestros trabajos | JunkASAP",
+      "description": "Vea fotos de antes y después de garajes, sótanos y casas que vaciamos, muebles que retiramos y trabajos de staging en el norte de Virginia, DC y Maryland."
+    },
+    "areas": {
+      "title": "Zonas de servicio: norte de Virginia, DC y Maryland | JunkASAP",
+      "description": "Retiro de basura en Fairfax, Arlington, Alexandria, Loudoun, Prince William, Washington DC y los condados de Montgomery y Prince George's."
+    },
+    "donate": {
+      "title": "Cómo donamos y reciclamos sus cosas | JunkASAP",
+      "description": "Donamos o reciclamos cuando se puede, para que menos cosas terminen en el basurero. Esto es lo que pasa con los muebles, electrodomésticos, metal y aparatos que recogemos."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes sobre el retiro de basura | JunkASAP",
+      "description": "Respuestas sobre precios, horarios, qué recogemos, qué no podemos llevar y cómo funciona el servicio en el norte de Virginia, DC y Maryland."
+    },
+    "contact": {
+      "title": "Contacto | Llame o mande un texto a JunkASAP",
+      "description": "Llame, mande un texto o escriba a JunkASAP para retirar basura en el norte de Virginia, DC y Maryland. Mándenos fotos y le damos un precio gratis."
+    },
+    "quote": {
+      "title": "Pida un precio gratis para retirar basura | JunkASAP",
+      "description": "Mándenos fotos de lo que quiere sacar y le respondemos con un precio. Sin costo. Norte de Virginia, DC y Maryland."
+    },
+    "privacy": {
+      "title": "Política de privacidad | JunkASAP",
+      "description": "Cómo JunkASAP recoge, usa y protege la información que usted nos envía."
+    },
+    "notFound": {
+      "title": "Página no encontrada | JunkASAP",
+      "description": "No encontramos esa página."
+    }
+  },
+
+  "nav": {
+    "home": "Inicio",
+    "junk": "Retiro de basura",
+    "staging": "Apoyo para staging",
+    "partners": "Para agentes y stagers",
+    "gallery": "Antes y después",
+    "areas": "Zonas de servicio",
+    "donate": "Donar y reciclar",
+    "faq": "Preguntas",
+    "contact": "Contacto",
+    "quote": "Pida un precio gratis",
+    "privacy": "Política de privacidad",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "openMenu": "Abrir menú",
+    "skip": "Ir al contenido principal",
+    "mainNav": "Principal",
+    "switchLang": "English",
+    "switchLangLabel": "View this page in English"
+  },
+
+  "cta": {
+    "call": "Llámenos",
+    "text": "Mande un texto",
+    "callShort": "Llamar",
+    "textShort": "Texto",
+    "quote": "Pida un precio gratis",
+    "quoteShort": "Precio gratis",
+    "sendPhotos": "Mande fotos",
+    "seeWork": "Vea nuestro trabajo",
+    "callNumber": "Llamar al {phone}",
+    "textAria": "Mandar un mensaje de texto al {phone}"
+  },
+
+  "common": {
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "hours": "Horario",
+    "serving": "Trabajamos en el norte de Virginia, Washington DC y Maryland.",
+    "sameDay": "Servicio el mismo día o al día siguiente",
+    "freeQuotes": "Precio gratis con solo mandar fotos",
+    "donateRecycle": "Donamos y reciclamos cuando se puede",
+    "noPrices": "No publicamos precios porque cada trabajo es distinto. Mándenos fotos y le damos un precio antes de empezar."
+  },
+
+  "home": {
+    "hero": {
+      "eyebrow": "Retiro de basura y limpieza",
+      "title": "Retiro de basura en el norte de Virginia, DC y Maryland",
+      "lead": "Mándenos fotos, le damos un precio y nos llevamos todo. Muchas veces, el mismo día.",
+      "photoAlt": "Un equipo de JunkASAP subiendo muebles a un camión frente a una casa"
+    },
+    "steps": {
+      "eyebrow": "Cómo funciona",
+      "title": "Tres pasos, de las fotos a un cuarto vacío",
+      "items": [
+        {
+          "title": "Mande fotos",
+          "text": "Mándenos fotos por texto o súbalas aquí. Díganos su código postal y cuándo quiere que vayamos."
+        },
+        {
+          "title": "Reciba un precio",
+          "text": "Le respondemos con un precio, casi siempre en menos de {hours} horas en horario de trabajo. Si dice que no, no paga nada."
+        },
+        {
+          "title": "Nos lo llevamos",
+          "text": "Nuestro equipo saca todo de donde esté, lo sube al camión y barre al terminar."
+        }
+      ]
+    },
+    "take": {
+      "eyebrow": "Qué recogemos",
+      "title": "Muebles, electrodomésticos, casas enteras y más",
+      "text": "Nosotros cargamos todo. No tiene que sacar nada a la calle.",
+      "link": "Vea todo lo que recogemos",
+      "photoAlt": "Muebles viejos y cajas en un garaje, listos para retirar"
+    },
+    "sameDay": {
+      "eyebrow": "Citas rápidas",
+      "title": "Muchas veces podemos ir el mismo día o al día siguiente.",
+      "text": "Llámenos o mande un texto para saber qué horas tenemos libres hoy. Si necesita una fecha fija, también la apartamos."
+    },
+    "staging": {
+      "eyebrow": "Para vendedores, stagers y agentes",
+      "title": "¿Va a vender una casa? Trabajamos con stagers y agentes inmobiliarios.",
+      "text": "Llevamos y recogemos los muebles de staging, vaciamos la casa antes de ponerla a la venta y sacamos lo que quede después de la venta.",
+      "link": "Cómo funciona el apoyo para staging",
+      "photoAlt": "Una sala preparada para la venta con sofá, alfombra y mesa de centro"
+    },
+    "donate": {
+      "eyebrow": "Donar y reciclar",
+      "title": "Menos cosas al basurero",
+      "text": "Donamos o reciclamos cuando se puede, para que menos cosas terminen en el basurero. Los muebles en buen estado pueden ir a centros de donación de la zona. El metal y los electrodomésticos pueden ir a reciclaje.",
+      "link": "Qué pasa con sus cosas"
+    },
+    "areas": {
+      "eyebrow": "Zonas de servicio",
+      "title": "Dónde trabajamos",
+      "text": "Atendemos casas y negocios en todo el norte de Virginia, Washington DC y la parte cercana de Maryland.",
+      "link": "Vea todas las zonas",
+      "notListed": "¿No ve su ciudad? Llámenos o mande un texto. Es posible que podamos ayudarle."
+    },
+    "faq": {
+      "eyebrow": "Preguntas",
+      "title": "Preguntas frecuentes",
+      "link": "Vea todas las preguntas"
+    },
+    "final": {
+      "title": "Mande fotos. Reciba un precio.",
+      "text": "Díganos qué quiere sacar. Le respondemos con un precio, casi siempre en menos de {hours} horas en horario de trabajo."
+    }
+  },
+
+  "junk": {
+    "eyebrow": "Retiro de basura",
+    "title": "Retiro de basura para casas y negocios",
+    "lead": "Nos llevamos una sola cosa, un cuarto lleno o una casa entera. Nuestro equipo hace todo el trabajo pesado.",
+    "photoAlt": "Un trabajador sacando cajas de un garaje",
+    "listTitle": "Qué recogemos",
+    "listIntro": "Si no ve lo que necesita sacar, pregúntenos. Recogemos casi todo lo que dos personas pueden cargar o desarmar.",
+    "groups": {
+      "household": "Cosas de la casa",
+      "cleanouts": "Vaciado de espacios",
+      "outdoor": "Patio y construcción",
+      "business": "Negocios"
+    },
+    "pricingTitle": "Cómo calculamos el precio",
+    "pricingText": [
+      "El precio depende de cuántas cosas son, qué son y qué tan difícil es sacarlas. Un sofá en el garaje toma menos tiempo que un piano en un tercer piso.",
+      "Mándenos fotos o llámenos y le damos un precio antes de empezar. Si dice que no, no paga nada."
+    ],
+    "cantTitle": "Lo que no podemos llevar",
+    "cantIntro": "Por seguridad y por ley, no podemos llevar materiales peligrosos, como:",
+    "cantItems": [
+      "Pintura que todavía está líquida",
+      "Químicos, solventes y pesticidas",
+      "Tanques de gasolina, aceite o propano",
+      "Asbesto",
+      "Desechos médicos"
+    ],
+    "cantNote": "¿No está seguro de algo? Mándenos una foto y pregúntenos."
+  },
+
+  "staging": {
+    "eyebrow": "Apoyo para staging",
+    "title": "Mudanzas y retiro de cosas para stagers y agentes inmobiliarios",
+    "lead": "Hacemos el trabajo pesado antes y después de poner una casa a la venta. Así el agente y el stager se pueden enfocar en vender.",
+    "photoAlt": "Trabajadores llevando un sofá de staging a una casa",
+    "chainTitle": "Nuestro lugar en el proceso",
+    "chainStep": "Paso {n}",
+    "chain": [
+      {
+        "role": "Agente inmobiliario",
+        "text": "Pone la casa a la venta y contrata a un stager."
+      },
+      {
+        "role": "Stager",
+        "text": "Decide cómo arreglar cada cuarto y escoge los muebles."
+      },
+      {
+        "role": "JunkASAP",
+        "text": "Vacía la casa, lleva los muebles de staging y después los recoge."
+      }
+    ],
+    "doTitle": "Qué hacemos",
+    "do": [
+      {
+        "title": "Vaciar la casa antes de venderla",
+        "text": "Sacamos muebles viejos, cajas y todo lo que los dueños ya no quieren, para que el stager empiece con cuartos vacíos."
+      },
+      {
+        "title": "Llevar los muebles de staging",
+        "text": "Recogemos los muebles en la bodega o el depósito del stager y los ponemos donde el stager nos diga."
+      },
+      {
+        "title": "Recoger los muebles de staging",
+        "text": "Cuando la casa se vende, devolvemos los muebles a la bodega o al depósito."
+      },
+      {
+        "title": "Sacar lo que dejan los vendedores",
+        "text": "Antes del cierre o después de la mudanza, nos llevamos todo lo que quede en la casa, el garaje o el patio."
+      },
+      {
+        "title": "Mover o llevarse cualquier otra cosa",
+        "text": "Si el agente o el stager necesita mover, recoger o botar algo, lo hacemos."
+      }
+    ],
+    "howTitle": "Cómo trabajamos",
+    "how": [
+      {
+        "title": "Citas rápidas",
+        "text": "Muchas veces podemos ir el mismo día o al día siguiente, para que la casa esté lista antes de las fotos del anuncio."
+      },
+      {
+        "title": "Un solo contacto",
+        "text": "Llame o mande un texto a un solo número. Nosotros nos coordinamos con el stager, el agente y los vendedores cuando haga falta."
+      },
+      {
+        "title": "Avisos claros",
+        "text": "Le avisamos cuando vamos en camino y cuando terminamos, así no tiene que estar pendiente."
+      }
+    ],
+    "partnerTitle": "¿Trabaja seguido con stagers o agentes?",
+    "partnerText": "Cuéntenos sobre su negocio. Le damos una forma sencilla de reservar con nosotros.",
+    "partnerLink": "Trabaje con nosotros"
+  },
+
+  "partners": {
+    "eyebrow": "Para agentes y stagers",
+    "title": "Retiro de basura para agentes inmobiliarios y stagers",
+    "lead": "Los anuncios tienen fechas límite. Le ayudamos a tener la casa vacía, arreglada y lista para las fotos a tiempo.",
+    "photoAlt": "Un trabajador llevando una silla a una casa preparada para la venta",
+    "whyTitle": "Lo que puede esperar",
+    "why": [
+      {
+        "title": "Rapidez antes de las fotos",
+        "text": "Muchas veces podemos ir el mismo día o al día siguiente, para que una limpieza no atrase su anuncio."
+      },
+      {
+        "title": "Una llamada para todo",
+        "text": "Vaciado de casas, muebles de staging y retiro de cosas después del cierre, todo con el mismo número."
+      },
+      {
+        "title": "Comunicación clara",
+        "text": "Confirmamos la hora, le avisamos cuando vamos en camino y le avisamos cuando terminamos."
+      },
+      {
+        "title": "Trato directo con los vendedores",
+        "text": "Podemos hablar directamente con los vendedores sobre qué se queda y qué se va, y mandar el precio a quien vaya a pagar."
+      }
+    ],
+    "formTitle": "Trabaje con nosotros",
+    "formText": "Cuéntenos sobre su negocio y cómo le gustaría trabajar con nosotros. Le contactamos en menos de {hours} horas en horario de trabajo.",
+    "callInstead": "¿Prefiere hablar? Llame o mande un texto al {phone}."
+  },
+
+  "gallery": {
+    "eyebrow": "Antes y después",
+    "title": "Fotos de antes y después de nuestro trabajo",
+    "lead": "Mueva la barra en cada foto para comparar el antes y el después.",
+    "filterLabel": "Mostrar",
+    "all": "Todos",
+    "categories": {
+      "junk": "Retiro de basura",
+      "cleanouts": "Vaciado de espacios",
+      "staging": "Staging"
+    },
+    "before": "Antes",
+    "after": "Después",
+    "sliderLabel": "Comparar fotos de antes y después",
+    "previewTitle": "Antes y después",
+    "previewText": "Fotos de trabajos recientes.",
+    "empty": "Todavía no hay fotos en este grupo."
+  },
+
+  "areas": {
+    "eyebrow": "Zonas de servicio",
+    "title": "Retiro de basura en el norte de Virginia, DC y Maryland",
+    "lead": "Trabajamos en los condados y ciudades de esta lista. Si su ciudad no aparece, llámenos o mande un texto. Es posible que podamos ayudarle.",
+    "photoAlt": "Un camión de JunkASAP estacionado en una calle residencial",
+    "regions": {
+      "nova": "Norte de Virginia",
+      "dc": "Washington, DC",
+      "md": "Maryland"
+    },
+    "regionIntro": {
+      "nova": "Retiro de basura en el norte de Virginia, desde Arlington y Alexandria hasta los condados de Loudoun y Prince William.",
+      "dc": "Retiro de basura en Washington DC, en todos los distritos y vecindarios.",
+      "md": "Retiro de basura en los condados de Montgomery y Prince George's, en Maryland."
+    },
+    "includes": "Incluye",
+    "notListedTitle": "¿No ve su ciudad?",
+    "notListedText": "Llámenos o mande un texto con su código postal. Es posible que podamos ayudarle."
+  },
+
+  "donate": {
+    "eyebrow": "Donar y reciclar",
+    "title": "Cómo evitamos que sus cosas terminen en el basurero",
+    "lead": "Donamos o reciclamos cuando se puede, para que menos cosas terminen en el basurero. Esto es lo que suele pasar con lo que recogemos.",
+    "photoAlt": "Sillas, una lámpara y cajas separadas para donar y reciclar",
+    "streamsTitle": "A dónde van las cosas",
+    "streams": [
+      {
+        "title": "Muebles y cosas de la casa",
+        "text": "Lo que está en buen estado puede ir a centros de donación y organizaciones benéficas de la zona."
+      },
+      {
+        "title": "Metal y electrodomésticos",
+        "text": "Lavadoras, secadoras, refrigeradores, parrillas y otras cosas de metal van a recicladores de metal."
+      },
+      {
+        "title": "Aparatos electrónicos",
+        "text": "Televisores, computadoras y otros aparatos van a recicladores de electrónicos."
+      },
+      {
+        "title": "Cartón y papel",
+        "text": "El cartón y el papel limpios van a reciclaje."
+      },
+      {
+        "title": "Todo lo demás",
+        "text": "Lo que no se puede donar ni reciclar va a una estación de transferencia autorizada."
+      }
+    ],
+    "helpTitle": "Cómo puede ayudar",
+    "help": [
+      "Cuando pida el precio, díganos qué cosas están en buen estado.",
+      "Guarde las piezas pequeñas, como repisas o patas de mesa, junto con el mueble al que pertenecen.",
+      "Si quiere que algo vaya a una organización en particular, díganos y haremos lo posible."
+    ],
+    "note": "Cada centro de donación decide qué acepta, así que no podemos prometer que una cosa en particular se va a donar."
+  },
+
+  "faq": {
+    "eyebrow": "Preguntas",
+    "title": "Preguntas y respuestas",
+    "lead": "Estas son las preguntas que más nos hacen. Si la suya no está aquí, llámenos o mande un texto.",
+    "moreTitle": "¿Tiene otra pregunta?",
+    "moreText": "Llámenos o mande un texto. Con gusto le respondemos."
+  },
+
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Llámenos, mande un texto o escríbanos",
+    "lead": "La forma más rápida de recibir un precio es mandarnos por texto fotos de lo que quiere sacar.",
+    "textTitle": "Mande fotos por texto",
+    "textText": "Mande fotos de sus cosas al {phone}. Incluya su código postal.",
+    "callTitle": "Llame",
+    "callText": "Hable con nosotros sobre su trabajo o hágenos una pregunta.",
+    "emailTitle": "Correo electrónico",
+    "emailText": "También puede escribirnos. Normalmente respondemos más rápido a llamadas y textos.",
+    "emailButton": "Escríbanos",
+    "formTitle": "¿Prefiere un formulario?",
+    "formText": "Llene nuestro formulario y suba hasta 6 fotos.",
+    "formLink": "Ir al formulario",
+    "areaTitle": "Dónde trabajamos"
+  },
+
+  "quote": {
+    "eyebrow": "Precio gratis",
+    "title": "Pida un precio gratis",
+    "lead": "Díganos qué quiere sacar y agregue algunas fotos. Le respondemos con un precio, casi siempre en menos de {hours} horas en horario de trabajo.",
+    "asideTitle": "Qué pasa después",
+    "aside": [
+      "Revisamos sus fotos y los detalles.",
+      "Le damos el precio por llamada, texto o correo, como usted prefiera.",
+      "Si le parece bien, acordamos una hora. Muchas veces podemos ir el mismo día o al día siguiente."
+    ],
+    "asideCall": "¿Prefiere llamar o mandar un texto? Use el {phone}."
+  },
+
+  "form": {
+    "name": "Su nombre",
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "zip": "Código postal",
+    "zipHint": "5 números, por ejemplo 22030",
+    "items": "¿Qué necesita sacar?",
+    "itemsHint": "Por ejemplo: un sofá, dos colchones y unas 10 cajas en el sótano.",
+    "date": "Fecha que prefiere",
+    "dateHint": "Opcional. Déjelo en blanco si cualquier día le sirve.",
+    "photos": "Fotos",
+    "photosHint": "Opcional. Hasta 6 fotos. Las fotos nos ayudan a darle un precio más exacto.",
+    "photosButton": "Agregar fotos",
+    "photosSelected": "{count} de 6 fotos agregadas",
+    "photoRemove": "Quitar la foto {n}",
+    "photosTooMany": "Puede agregar hasta 6 fotos. Guardamos las primeras 6.",
+    "photosTooBig": "Una o más fotos eran muy grandes. Cada foto debe pesar menos de 10 MB.",
+    "contactMethod": "¿Cómo prefiere que le contactemos?",
+    "contactCall": "Llamada",
+    "contactText": "Texto",
+    "contactEmail": "Correo",
+    "company": "Nombre de la empresa",
+    "role": "Soy",
+    "roleAgent": "Agente inmobiliario",
+    "roleStager": "Stager",
+    "roleOther": "Otro",
+    "message": "¿Cómo le podemos ayudar?",
+    "messageHint": "Por ejemplo: cada cuánto necesita vaciar casas o mover muebles de staging, y en qué zonas trabaja.",
+    "optional": "opcional",
+    "required": "obligatorio",
+    "submit": "Enviar mi solicitud",
+    "submitPartner": "Enviar",
+    "sending": "Enviando...",
+    "successTitle": "Gracias. Recibimos su solicitud.",
+    "successText": "Le contactamos en menos de {hours} horas en horario de trabajo.",
+    "errorTitle": "Su solicitud no se pudo enviar.",
+    "errorText": "Llámenos o mande un texto al {phone} y le atendemos enseguida.",
+    "errorSummary": "Revise los campos marcados abajo.",
+    "errors": {
+      "name": "Escriba su nombre.",
+      "phone": "Escriba un teléfono de 10 números.",
+      "email": "Escriba un correo electrónico, como nombre@ejemplo.com.",
+      "zip": "Escriba un código postal de 5 números.",
+      "items": "Díganos qué necesita sacar.",
+      "message": "Díganos cómo le podemos ayudar.",
+      "contactMethod": "Escoja cómo prefiere que le contactemos."
+    },
+    "privacy": "Solo usamos sus datos para responder a su solicitud. Lea nuestra {link}.",
+    "privacyLink": "política de privacidad",
+    "honeypot": "Deje este campo vacío"
+  },
+
+  "privacy": {
+    "eyebrow": "Privacidad",
+    "title": "Política de privacidad",
+    "updated": "Última actualización: diciembre de 2026",
+    "sections": [
+      {
+        "title": "Qué información recogemos",
+        "text": [
+          "Cuando nos pide un precio o se comunica con nosotros, guardamos los datos que nos da: su nombre, teléfono, correo electrónico, código postal, la descripción de las cosas, la fecha y la forma de contacto que prefiere, y las fotos que suba.",
+          "Si las estadísticas del sitio están activadas, también recogemos información básica sobre cómo se usa este sitio, como qué páginas se visitan. Esta información no dice quién es usted."
+        ]
+      },
+      {
+        "title": "Cómo la usamos",
+        "text": [
+          "Usamos sus datos para responder a su solicitud, darle un precio, programar el trabajo y comunicarnos con usted sobre él.",
+          "No vendemos su información. Solo la compartimos con los servicios que usamos para trabajar, como el correo electrónico y el almacenamiento de archivos."
+        ]
+      },
+      {
+        "title": "Dónde se guarda",
+        "text": [
+          "Los formularios y las fotos se guardan en nuestra cuenta de Google (Google Sheets y Google Drive). Solo nuestro equipo los puede ver."
+        ]
+      },
+      {
+        "title": "Cuánto tiempo la guardamos",
+        "text": [
+          "Guardamos sus datos el tiempo necesario para hacer el trabajo y llevar nuestros registros básicos. Puede pedirnos que los borremos en cualquier momento."
+        ]
+      },
+      {
+        "title": "Sus opciones",
+        "text": [
+          "Para ver, cambiar o borrar la información que tenemos sobre usted, escríbanos a {email} o llame al {phone}."
+        ]
+      },
+      {
+        "title": "Cambios a esta política",
+        "text": [
+          "Si cambiamos esta política, actualizaremos la fecha al principio de esta página."
+        ]
+      }
+    ]
+  },
+
+  "notFound": {
+    "title": "No encontramos esa página.",
+    "text": "Puede que el enlace sea viejo o tenga un error. Pruebe una de estas páginas.",
+    "home": "Ir a la página de inicio"
+  },
+
+  "footer": {
+    "about": "Retiro de basura, vaciado de casas y apoyo para staging en el norte de Virginia, Washington DC y Maryland.",
+    "services": "Servicios",
+    "company": "Empresa",
+    "contact": "Contacto",
+    "rights": "Todos los derechos reservados."
+  },
+
+  "trust": {
+    "title": "Lo que dicen nuestros clientes"
+  }
+}

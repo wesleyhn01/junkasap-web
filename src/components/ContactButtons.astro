@@ -23,7 +23,7 @@ const outline = tone === 'on-ink' ? 'btn-outline-light' : 'btn-outline';
       </a>
     )
   }
-  <div class="grid grid-cols-2 gap-3 sm:flex">
+  <div class="grid gap-3 min-[400px]:grid-cols-2 sm:flex">
     <a href={`tel:${site.phoneHref}`} class:list={['btn', quote ? outline : 'btn-primary']} data-loc={loc}>
       <Phone aria-hidden="true" />
       {t.cta.call}

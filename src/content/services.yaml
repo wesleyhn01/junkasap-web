@@ -10,6 +10,9 @@
   en:
     name: Furniture
     text: Couches, sectionals, recliners, beds, dressers, tables, desks and bookcases.
+  es:
+    name: Muebles
+    text: Sofás, seccionales, reclinables, camas, cómodas, mesas, escritorios y libreros.
 
 - id: appliances
   group: household
@@ -18,6 +21,9 @@
   en:
     name: Appliances
     text: Refrigerators, freezers, washers, dryers, stoves, dishwashers and water heaters.
+  es:
+    name: Electrodomésticos
+    text: Refrigeradores, congeladores, lavadoras, secadoras, estufas, lavaplatos y calentadores de agua.
 
 - id: mattresses
   group: household
@@ -26,6 +32,9 @@
   en:
     name: Mattresses and box springs
     text: Any size, including bed frames and headboards.
+  es:
+    name: Colchones y bases
+    text: De cualquier tamaño, con armazones y cabeceras.
 
 - id: electronics
   group: household
@@ -33,6 +42,9 @@
   en:
     name: TVs and electronics
     text: TVs, computers, monitors, printers and stereo equipment.
+  es:
+    name: Televisores y electrónicos
+    text: Televisores, computadoras, monitores, impresoras y equipos de sonido.
 
 - id: exercise
   group: household
@@ -40,6 +52,9 @@
   en:
     name: Exercise equipment
     text: Treadmills, ellipticals, weight benches and home gyms.
+  es:
+    name: Equipo de ejercicio
+    text: Caminadoras, elípticas, bancos de pesas y gimnasios caseros.
 
 - id: garage
   group: cleanouts
@@ -48,6 +63,9 @@
   en:
     name: Garage cleanouts
     text: Boxes, shelving, tools, old paint cans that are dry, bikes and anything else in the garage.
+  es:
+    name: Vaciado de garajes
+    text: Cajas, repisas, herramientas, latas de pintura seca, bicicletas y todo lo que haya en el garaje.
 
 - id: basement-attic
   group: cleanouts
@@ -56,6 +74,9 @@
   en:
     name: Basement and attic cleanouts
     text: We carry everything up the stairs or down from the attic and load it for you.
+  es:
+    name: Vaciado de sótanos y áticos
+    text: Subimos todo por las escaleras o lo bajamos del ático y lo cargamos al camión.
 
 - id: estate
   group: cleanouts
@@ -64,6 +85,9 @@
   en:
     name: Estate cleanouts
     text: We clear out a whole home after a move, a sale or the loss of a loved one. We set aside anything you want to keep.
+  es:
+    name: Vaciado de casas completas
+    text: Vaciamos una casa entera después de una mudanza, una venta o la muerte de un ser querido. Apartamos lo que usted quiera guardar.
 
 - id: move-out
   group: cleanouts
@@ -71,6 +95,9 @@
   en:
     name: Move-out and rental cleanouts
     text: For tenants, landlords and property managers getting a unit ready for the next person.
+  es:
+    name: Vaciado al mudarse o de rentas
+    text: Para inquilinos, dueños y administradores que preparan una unidad para la próxima persona.
 
 - id: construction
   group: outdoor
@@ -79,6 +106,9 @@
   en:
     name: Construction debris
     text: Drywall, wood, flooring, cabinets, tile and other debris from a remodel.
+  es:
+    name: Escombros de construcción
+    text: Paneles de yeso, madera, pisos, gabinetes, azulejos y otros restos de una remodelación.
 
 - id: hot-tub-shed
   group: outdoor
@@ -87,6 +117,9 @@
   en:
     name: Hot tub and shed removal
     text: We take apart hot tubs, sheds and playsets and haul away the pieces.
+  es:
+    name: Retiro de jacuzzis y cobertizos
+    text: Desarmamos jacuzzis, cobertizos y juegos infantiles y nos llevamos las piezas.
 
 - id: yard
   group: outdoor
@@ -94,6 +127,9 @@
   en:
     name: Yard waste and outdoor items
     text: Branches, brush, old fencing, grills, patio furniture and swing sets.
+  es:
+    name: Desechos del patio y cosas de afuera
+    text: Ramas, arbustos, cercas viejas, parrillas, muebles de patio y columpios.
 
 - id: office
   group: business
@@ -102,6 +138,9 @@
   en:
     name: Office cleanouts
     text: Desks, chairs, filing cabinets, cubicles and old electronics.
+  es:
+    name: Vaciado de oficinas
+    text: Escritorios, sillas, archiveros, cubículos y aparatos electrónicos viejos.
 
 - id: retail
   group: business
@@ -109,3 +148,6 @@
   en:
     name: Store and warehouse cleanouts
     text: Shelving, displays, pallets and leftover stock.
+  es:
+    name: Vaciado de tiendas y bodegas
+    text: Repisas, exhibidores, tarimas y mercancía que sobró.
